@@ -38,13 +38,4 @@ REVISIÓN / PENDIENTES QUE NO DEBEN DECLARARSE COMO APROBADOS
 8. Los diagramas y modelos son borradores académicos, con notación editable
    para ajustar en diagrams.net después de la revisión.
 
-ÚLTIMOS PASOS ANTES DE ENTREGA
-- Abrir cada PDF y comprobar los datos de portada, las tablas y las figuras.
-- Abrir y revisar los .drawio, ajustar relaciones/carriles/notación según docente.
-- Cargar a GitHub documentación, diagramas y db/schema.sql.
-- Registrar SHA de cada fuente documental y el commit de ambos documentos.
-- Solicitar revisión cruzada real, resolver observaciones y registrar evidencia.
-- Subir exclusivamente Grupo4_DAS.pdf y Grupo4_DADS.pdf en una sola entrega.
-- Comentar en la tarea el enlace real del repositorio.
-- Preparar sustentación conjunta de 10 minutos, sin diapositivas obligatorias.
 
