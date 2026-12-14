@@ -11,4 +11,6 @@
 
 ## Validación (Grupo4_RVAL)
 - `Grupo4_Documentación/evidencias/validacion/Guion_y_hoja_de_registro_EV.md`: guion de la sesión y hoja para anotar lo observado.
-- Después de la sesión, guardar en `Grupo4_Documentación/evidencias/validacion/EV-0X/` la hoja completa (escaneada o foto), notas y capturas.
+- `Grupo4_Documentación/evidencias/validacion/EV-0X/README.md`: ficha de preparación de cada escenario (trazabilidad, material, datos ficticios, criterio propuesto) y hoja de registro específica.
+- `EV-0X_resultados_base_de_datos.tsv`: resultados reales de la base que se muestran en la sesión.
+- Estado actual: los tres escenarios están **sin ejecutar**. Después de la sesión, guardar en cada carpeta la hoja llena, notas y capturas, y actualizar el RVAL.

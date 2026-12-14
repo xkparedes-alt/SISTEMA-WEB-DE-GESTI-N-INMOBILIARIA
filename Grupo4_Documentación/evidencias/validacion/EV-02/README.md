@@ -1,0 +1,56 @@
+# EV-02 · Registro, vencimiento y terminación de contratos de arrendamiento
+
+**Estado: NO EJECUTADO.** La sesión con la participante todavía no se ha realizado. Este archivo contiene la preparación real del escenario; los campos con líneas se llenan durante la sesión y no deben completarse con supuestos.
+
+| Campo | Contenido |
+|---|---|
+| Módulo | 3 · Contratos |
+| Trazabilidad | ST-01, ST-02 · HU-04, HU-05 · UC-03 · DA-01 · RF-10 a RF-15 · RN-02, RN-14 · P-09 |
+| Participante prevista | Ing. Eleana Jerez Villota (docente como cliente simulada) |
+| Observador / registro | Tnte. Paredes Ximena / Subt. Cabezas Kevin |
+| Objeto validado | Prototipo(s) de baja fidelidad, no aprobados, y resultados reales de la base de datos (RV v0.1, caso CV-07) |
+| Datos ficticios | Arrendatario ficticio (cédula 9999999901); contrato de vivienda por 12 meses, canon $500,00, garantía de un canon; segundo contrato con garantía de tres cánones; aviso de vencimiento a 90 días (vista v_contratos_por_vencer). |
+| Lo que muestra la base hoy | Resultado real de la base (RV): rechaza el contrato de vivienda de 12 meses (ck_plazo_vivienda) y la garantía de tres cánones (ck_garantia_max); un contrato terminado en 2021 sigue VIGENTE; no hay fecha ni motivo de terminación; el aviso usa 90 días fijos. |
+| Criterio de éxito propuesto | La participante completa el recorrido de PANT-02, entiende el aviso de vencimiento y decide si se mantienen o se eliminan las reglas de plazo mínimo y garantía máxima. |
+| Incidencias relacionadas | INC-05, INC-10 (RV); cierre de PD-02 y PD-08 |
+
+**Limitación:** se valida un prototipo y reglas de la base de datos, no un sistema funcional. Un resultado favorable no equivale a validar el producto completo.
+
+## Material para la sesión
+- `Grupo4_Documentación/docs/diseno/ui/PANT-02_Contratos.drawio`
+- Resultados reales de la base: `EV-02_resultados_base_de_datos.tsv` (copiados del RV, ejecución del 13/12/2026).
+- Para mostrarlos en vivo: `Grupo4_Documentación/evidencias/verificacion/scripts/00_preparar.sql` y `CV-07_reglas_contratos_informes.sql` en pgAdmin (datos ficticios, se revierten al terminar).
+
+## Hoja de registro (llenar durante la sesión)
+Fecha y hora: ______________ Duración: ______ Lugar o medio: ______________
+
+1. Leer el objetivo y el criterio de éxito propuesto.
+   - ¿La participante lo confirma? Sí / No. Ajuste acordado: ________________________________
+2. Recorra PANT-02 como si registrara un contrato de vivienda de 12 meses y adjuntara el PDF firmado.
+   - Respuesta: ______________________________________________
+   - Dudas, errores o tiempo: _________________________________
+3. La base exige mínimo 24 meses en contratos de vivienda. ¿Es correcto para su negocio? (en la entrevista P-09 mencionó «uno o dos años»)
+   - Respuesta: ______________________________________________
+   - Dudas, errores o tiempo: _________________________________
+4. La base limita la garantía a dos cánones. ¿Es una regla suya?
+   - Respuesta: ______________________________________________
+   - Dudas, errores o tiempo: _________________________________
+5. ¿Con cuántos días de anticipación quiere el aviso de vencimiento y quién lo recibe? (PD-02)
+   - Respuesta: ______________________________________________
+   - Dudas, errores o tiempo: _________________________________
+6. Cuando un contrato termina antes de tiempo, ¿qué datos debe registrar? ¿Cómo se devuelve la garantía? (RF-14, PD-08)
+   - Respuesta: ______________________________________________
+   - Dudas, errores o tiempo: _________________________________
+
+**Opinión de la participante (cita breve o síntesis fiel):**
+_____________________________________________________________________
+
+**Resultado:** Satisface / Parcial / No satisface   (marcar uno)
+
+**Mejoras o solicitudes (con INC o CR que asigne el equipo):**
+_____________________________________________________________________
+
+Firma o confirmación de la participante (opcional): ______________
+
+## Después de la sesión
+Guardar en esta carpeta: la hoja llena (foto o escaneo) como `EV-02_hoja_registro.pdf` o `.jpg`, las notas y, si las hay, capturas o grabación con permiso de la participante. Luego actualizar la ficha EV-02 del RVAL.
