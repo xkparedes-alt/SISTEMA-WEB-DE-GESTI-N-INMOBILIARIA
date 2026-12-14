@@ -1,0 +1,19 @@
+caso	prueba	requisito	esperado	obtenido	veredicto	ejecutado
+CV-07	T00	Preparación	5 inserciones OK	OK filas=2 | OK filas=7 | OK filas=1 | OK filas=1 | OK filas=1	CONFORME	2026-12-13 23:50:36-05
+CV-07	T01	RF-02	Rechazado (modalidad obligatoria)	ERROR 23502: el valor nulo en la columna «modalidad» de la relación «propiedades» viola la restricción “not-null”	CONFORME	2026-12-13 23:50:36-05
+CV-07	T02	RF-03	Rechazado (la modalidad no se puede modificar)	OK filas=1	NO CONFORME	2026-12-13 23:50:36-05
+CV-07	T03	RF-12	VIGENTE,VENCIDO,TERMINADO	VIGENTE,VENCIDO,TERMINADO	CONFORME	2026-12-13 23:50:36-05
+CV-07	T04	RF-12	Rechazado (estado inválido)	ERROR 22P02: la sintaxis de entrada no es válida para el enum estado_contrato: «ANULADO»	CONFORME	2026-12-13 23:50:36-05
+CV-07	T05	RF-10	Registrado; fecha_fin=2032-12-31	OK filas=1 ; fecha_fin=2032-12-31	CONFORME	2026-12-13 23:50:36-05
+CV-07	T06	RF-13	estado=VENCIDO (cambio automático)	fecha_fin=2021-12-31 estado=VIGENTE	NO CONFORME	2026-12-13 23:50:36-05
+CV-07	T07	RF-14	2 columnas (fecha y motivo de terminación)	0 columna(s): ninguna	NO CONFORME	2026-12-13 23:50:36-05
+CV-07	T08	RF-10	Rechazado (solo renta tradicional)	ERROR P0001: El contrato de arrendamiento solo aplica a renta TRADICIONAL	CONFORME	2026-12-13 23:50:36-05
+CV-07	T09	RF-24	Rechazado (solo propiedades en renta temporal)	ERROR P0001: La casa no tiene contrato de administraciÃ³n vigente	CONFORME	2026-12-13 23:50:36-05
+CV-07	T10	RN-07	Aceptado (propietario o administrador del sistema)	ERROR P0001: Solo el propietario de la casa sube el informe mensual (RN-07)	NO CONFORME	2026-12-13 23:50:36-05
+CV-07	T11	RN-04	Informe registrado sin comisión	ERROR P0001: La casa no tiene contrato de administraciÃ³n vigente	NO CONFORME	2026-12-13 23:50:36-05
+CV-07	T12	RN-02	Aceptado (las partes pactan el plazo)	ERROR 23514: el nuevo registro para la relación «contratos_arriendo» viola la restricción «check» «ck_plazo_vivienda»	NO CONFORME	2026-12-13 23:50:36-05
+CV-07	T13	RN-02	El SRS no fija un tope de garantía	ERROR 23514: el nuevo registro para la relación «contratos_arriendo» viola la restricción «check» «ck_garantia_max»	HALLAZGO	2026-12-13 23:50:36-05
+CV-07	T14	RF-10	El SRS no define el formato de la cédula	ERROR 23514: el nuevo registro para la relación «arrendatarios» viola la restricción «check» «arrendatarios_cedula_check»	HALLAZGO	2026-12-13 23:50:36-05
+CV-07	T15	RF-22	Rechazado (clave foránea)	ERROR 23503: inserción o actualización en la tabla «movimientos» viola la llave foránea «movimientos_id_propiedad_fkey»	CONFORME	2026-12-13 23:50:36-05
+CV-07	T16	RF-23	Rechazado (monto debe ser positivo)	ERROR 23514: el nuevo registro para la relación «movimientos» viola la restricción «check» «movimientos_monto_check»	CONFORME	2026-12-13 23:50:36-05
+CV-07	T17	RF-26	Sin comisión (contrato no vigente en el periodo)	3 → comisión 100.00	NO CONFORME	2026-12-13 23:50:36-05

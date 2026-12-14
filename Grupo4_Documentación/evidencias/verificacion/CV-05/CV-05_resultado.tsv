@@ -1,0 +1,10 @@
+caso	prueba	requisito	esperado	obtenido	veredicto	ejecutado
+CV-05	T00	Preparación	5 inserciones OK	OK filas=1 | OK filas=1 | OK filas=1 | OK filas=1 | OK filas=1	CONFORME	2026-12-13 23:49:01-05
+CV-05	T01	RNF-02	Todas las columnas de dinero en NUMERIC con 2 decimales	10 de 10 columnas monetarias NUMERIC(p,2); tipos: numeric(10,2), numeric(12,2)	CONFORME	2026-12-13 23:49:01-05
+CV-05	T02	RNF-02	0.30	0.30	CONFORME	2026-12-13 23:49:01-05
+CV-05	T03	RF-20	100.00	100.00	CONFORME	2026-12-13 23:49:01-05
+CV-05	T04	RF-26	Informe registrado; comisión 300.00	2 → comisión 300.00	CONFORME	2026-12-13 23:49:01-05
+CV-05	T05	RF-26	INGRESO 1000.00 y EGRESO 300.00 (comisión)	INGRESO 1000.00 Renta temporal ; EGRESO 300.00 ComisiÃ³n administrador	CONFORME	2026-12-13 23:49:01-05
+CV-05	T06	RF-28	550.00	550.00	CONFORME	2026-12-13 23:49:01-05
+CV-05	T07	RF-28	ingresos=1000.00 comision=300.00 egresos=150.00	ingresos=1000.00 comision=300.00 egresos=150.00	CONFORME	2026-12-13 23:49:01-05
+CV-05	T08	RNF-10	Comisión administrador (bytes=23)	ComisiÃ³n administrador (bytes=25)	NO CONFORME	2026-12-13 23:49:01-05

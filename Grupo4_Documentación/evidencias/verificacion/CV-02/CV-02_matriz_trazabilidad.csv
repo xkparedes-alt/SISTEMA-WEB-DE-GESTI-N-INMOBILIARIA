@@ -1,0 +1,14 @@
+requisito,uc_da_an_DAS,componente_DADS,diseño_DADS,pantalla,observacion
+RF-01..RF-05,UC-01,COMP-01/08,DCOMP-01/MER-01/API-01/02,PANT-01,Completo
+RF-06..RF-09,UC-02,COMP-01/08,DCOMP-01/MER-01/API-01/02,PANT-01 (Portafolio),Sin prototipo de inicio de sesión ni de usuarios y permisos (SRS §5.3.1)
+RF-10..RF-15,UC-03/DA-01,COMP-03/10,API-03/04,PANT-02,DCOMP-01 v2 llama a COMP-03 «Contratos y recibos»
+RF-16..RF-18,UC-03/DA-01,COMP-02/03,API-03/04,PANT-02,Completo
+RF-19..RF-21,UC-04,COMP-04,MER-01/API-05,PANT-03,Completo
+RF-22..RF-23,UC-05/DA-03,COMP-05,API-06,PANT-04,Completo
+RF-24..RF-27,UC-06/UC-07/DA-02,COMP-02,DS-01/API-07/08,PANT-05,RF-27 facturas sin entidad en la base; DCOMP-01 v2 usa recibos
+RF-28..RF-35,UC-08/DA-03,COMP-06,MER-01/API-09/10,PANT-06,Completo
+RF-36..RF-38,UC-09,COMP-07,MER-01/API-11,PANT-07,Completo
+RF-39,UC-08,COMP-09,API-12,ninguna,Sin caso de uso propio ni pantalla de bitácora
+RNF-01..RNF-13,AN-01..AN-05 / UC / DA,COMP-08..11 / transversal,DD-01/ADR-01..06/MER-01,PANT-01..07 (RNF-10),Todas con fila en la matriz
+COMP-08,—,Autenticación y permisos,DCOMP-01 v2,—,DCOMP-01 v2 lista PROPIETARIO/ADMINISTRADOR/CONTADOR; RN-15 define asistente
+Frontend,—,—,ADR-03 (Vue 3) vs DCOMP-01 v2/DD-01 v4 (React + Vite),—,Inconsistencia de tecnología
