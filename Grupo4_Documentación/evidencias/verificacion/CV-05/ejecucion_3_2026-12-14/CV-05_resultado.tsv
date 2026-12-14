@@ -1,0 +1,17 @@
+caso	prueba	requisito	esperado	obtenido	veredicto	ejecutado
+CV-05	T00	Preparación	5 inserciones OK	OK filas=1 | OK filas=1 | OK filas=1 | OK filas=1 | OK filas=1	CONFORME	2026-12-14 10:13:38-05
+CV-05	T01	RNF-02	Todas las columnas de dinero en NUMERIC(14,2)	13 de 13 columnas monetarias NUMERIC(p,2); tipos: numeric(14,2)	CONFORME	2026-12-14 10:13:38-05
+CV-05	T02	RNF-02	0.30	0.30	CONFORME	2026-12-14 10:13:38-05
+CV-05	T03	RF-20	100.00	100.00	CONFORME	2026-12-14 10:13:38-05
+CV-05	T04	RF-26	Informe registrado; comisión 300.00	12 → comisión 300.00	CONFORME	2026-12-14 10:13:38-05
+CV-05	T05	RF-26	INGRESO 1000.00 y EGRESO 300.00 (comisión)	INGRESO 1000.00 Renta temporal ; EGRESO 300.00 Comisión administrador	CONFORME	2026-12-14 10:13:38-05
+CV-05	T06	RF-28	550.00	550.00	CONFORME	2026-12-14 10:13:38-05
+CV-05	T07	RF-28	ingresos=1000.00 comision=300.00 egresos=150.00	ingresos=1000.00 comision=300.00 egresos=150.00	CONFORME	2026-12-14 10:13:38-05
+CV-05	T08	RNF-10	Comisión administrador (bytes=23)	Comisión administrador (bytes=23)	CONFORME	2026-12-14 10:13:38-05
+CV-05	T09	RF-25	ADMINISTRADOR_EXTERNO	ADMINISTRADOR_EXTERNO	CONFORME	2026-12-14 10:13:38-05
+CV-05	T10	RF-36	550.00 (la adecuación va aparte)	550.00	CONFORME	2026-12-14 10:13:38-05
+CV-05	T11	RF-38	inversion=88000.00 utilidad=8800.00 rentabilidad=10.00	inversion=88000.00 utilidad=8800.00 rentabilidad=10.00	CONFORME	2026-12-14 10:13:38-05
+CV-05	T12	RF-17	p1=30.00 p2=25.00 p3=20.00	p1=30.00 p2=25.00 p3=20.00	CONFORME	2026-12-14 10:13:38-05
+CV-05	T13	RF-27	Factura registrada (OK filas=1)	OK filas=1	CONFORME	2026-12-14 10:13:38-05
+CV-05	T14	RNF-07	11 MB rechazado | 2 MB aceptado	ERROR 23514: el nuevo registro para la relación «documentos» viola la restricción «check» «documentos_tamano_bytes_check» | OK filas=1	CONFORME	2026-12-14 10:13:38-05
+CV-05	T15	RF-26	base=850.00 comision=255.00 utilidad=595.00 (CR-03)	base=850.00 comision=255.00 utilidad=595.00	CONFORME	2026-12-14 10:13:38-05

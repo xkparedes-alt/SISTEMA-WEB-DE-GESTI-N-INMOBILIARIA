@@ -1,13 +1,12 @@
 caso	prueba	requisito	esperado	obtenido	veredicto	ejecutado
-CV-05	T03	RF-20	100.00	100.00	CONFORME	2026-12-14 09:52:49-05
-CV-05	T04	RF-26	Informe registrado; comisión 300.00	8 → comisión 300.00	CONFORME	2026-12-14 09:52:49-05
-CV-05	T05	RF-26	INGRESO 1000.00 y EGRESO 300.00 (comisión)	INGRESO 1000.00 Renta temporal ; EGRESO 300.00 Comisión administrador	CONFORME	2026-12-14 09:52:49-05
-CV-05	T06	RF-28	550.00	550.00	CONFORME	2026-12-14 09:52:49-05
-CV-05	T07	RF-28	ingresos=1000.00 comision=300.00 egresos=150.00	ingresos=1000.00 comision=300.00 egresos=150.00	CONFORME	2026-12-14 09:52:49-05
-CV-05	T08	RNF-10	Comisión administrador (bytes=23)	Comisión administrador (bytes=23)	CONFORME	2026-12-14 09:52:49-05
-CV-05	T09	RF-25	ADMINISTRADOR_EXTERNO	ADMINISTRADOR_EXTERNO	CONFORME	2026-12-14 09:52:49-05
-CV-07	T10	RN-07	Aceptado (propietario o administrador del sistema)	9	CONFORME	2026-12-14 09:52:49-05
-CV-07	T11	RN-04	Informe registrado sin comisión	10	CONFORME	2026-12-14 09:52:49-05
-CV-07	T17	RF-26	Sin comisión (contrato no vigente en el periodo)	11 → comisión 0.00	CONFORME	2026-12-14 09:52:49-05
-CV-07	T18	RF-26	comision=0.00 egresos=0	comision=0.00 egresos=0	CONFORME	2026-12-14 09:52:49-05
-CV-08	T18	RN-07	Rechazado	ERROR P0001: Solo el propietario o el administrador del sistema registran el informe mensual (RN-07)	CONFORME	2026-12-14 09:52:49-05
+CV-05	T03	RF-20	100.00	100.00	CONFORME	2026-12-14 10:13:38-05
+CV-05	T04	RF-26	Informe registrado; comisión 300.00	12 → comisión 300.00	CONFORME	2026-12-14 10:13:38-05
+CV-05	T05	RF-26	INGRESO 1000.00 y EGRESO 300.00 (comisión)	INGRESO 1000.00 Renta temporal ; EGRESO 300.00 Comisión administrador	CONFORME	2026-12-14 10:13:38-05
+CV-05	T06	RF-28	550.00	550.00	CONFORME	2026-12-14 10:13:38-05
+CV-05	T07	RF-28	ingresos=1000.00 comision=300.00 egresos=150.00	ingresos=1000.00 comision=300.00 egresos=150.00	CONFORME	2026-12-14 10:13:38-05
+CV-05	T15	RF-26	base=850.00 comision=255.00 utilidad=595.00 (CR-03)	base=850.00 comision=255.00 utilidad=595.00	CONFORME	2026-12-14 10:13:38-05
+CV-07	T10	RN-07	Aceptado (propietario o administrador del sistema)	14	CONFORME	2026-12-14 10:13:38-05
+CV-07	T11	RN-04	Informe registrado sin comisión	15	CONFORME	2026-12-14 10:13:38-05
+CV-07	T17	RF-26	Sin comisión (contrato no vigente en el periodo)	16 → comisión 0.00	CONFORME	2026-12-14 10:13:38-05
+CV-07	T18	RF-26	comision=0.00 egresos=0	comision=0.00 egresos=0	CONFORME	2026-12-14 10:13:38-05
+CV-08	T18	RN-07	Rechazado	ERROR P0001: Solo el propietario o el administrador del sistema registran el informe mensual (RN-07)	CONFORME	2026-12-14 10:13:38-05

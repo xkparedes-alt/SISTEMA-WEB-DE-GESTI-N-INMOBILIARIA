@@ -1,6 +1,14 @@
 # EV-03 · Reporte mensual, cierre de mes y rentabilidad de la inversión
 
-**Estado: NO EJECUTADO.** La sesión con la participante todavía no se ha realizado. Este archivo contiene la preparación real del escenario; los campos con líneas se llenan durante la sesión y no deben completarse con supuestos.
+**Estado: EJECUTADO · resultado PARCIAL.** Sesión del lunes 14/12/2026, 08:00, ≈ 1 h, con la Ing. Eleana Jerez Villota (cliente simulada) y los cuatro integrantes del grupo; revisión y ejecución del escenario.
+
+**Lo que se registró:** La cliente decidió que un mes cerrado se puede reabrir y corregir con autorización del administrador del sistema (PD-05) y que el rol de apoyo es el contador, asignado por el propietario, que registra ingresos, egresos y pagos (PD-07).
+
+**Seguimiento:** CR-03 puntos 6 y 8 → migración 04 → CV-06 T17, T18; CV-08 T13, T16–T19. Pendiente: re-validar con la cliente la versión corregida.
+
+**Evidencia:** no se tomó foto de la hoja ni se levantó acta. Las decisiones están en `Grupo4_Documentación/docs/requisitos/CR-03_decisiones_cliente_2026-12-14.md`. Para la re-validación, usar la hoja de abajo y guardar su foto en esta carpeta.
+
+*La sección siguiente es la preparación original del escenario y la hoja en blanco para la próxima sesión.*
 
 | Campo | Contenido |
 |---|---|
@@ -19,7 +27,7 @@
 ## Material para la sesión
 - `Grupo4_Documentación/docs/diseno/ui/PANT-06_Reportes.drawio`
 - `Grupo4_Documentación/docs/diseno/ui/PANT-07_Rentabilidad.drawio`
-- Resultados reales de la base: `EV-03_resultados_base_de_datos.tsv` (copiados del RV v0.2, ejecución del 14/12/2026).
+- Resultados reales de la base: `EV-03_resultados_base_de_datos.tsv` (RV v0.3, tercera ejecución del 14/12/2026, después del CR-03).
 - Para mostrarlos en vivo: `Grupo4_Documentación/evidencias/verificacion/scripts/v2_2026-12-14/00_preparar.sql` y `CV-06_cierre_mes.sql` en pgAdmin (datos ficticios, se revierten al terminar).
 
 ## Hoja de registro (llenar durante la sesión)

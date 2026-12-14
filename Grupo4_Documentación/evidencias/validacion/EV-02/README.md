@@ -1,6 +1,14 @@
 # EV-02 · Registro, vencimiento y terminación de contratos de arrendamiento
 
-**Estado: NO EJECUTADO.** La sesión con la participante todavía no se ha realizado. Este archivo contiene la preparación real del escenario; los campos con líneas se llenan durante la sesión y no deben completarse con supuestos.
+**Estado: EJECUTADO · resultado PARCIAL.** Sesión del lunes 14/12/2026, 08:00, ≈ 1 h, con la Ing. Eleana Jerez Villota (cliente simulada) y los cuatro integrantes del grupo; revisión y ejecución del escenario.
+
+**Lo que se registró:** La cliente decidió: plazo mínimo de 2 años en vivienda o penalización; garantía máxima de 2 cánones; cédula (10), RUC (13) o pasaporte; avisos a 60, 30 y 15 días (a 15 días: inquilino, propietario y administrador externo); incluir los recibos del propietario al inquilino. Sin respuesta sobre PD-08.
+
+**Seguimiento:** CR-03 puntos 2–5 y 7 → migración 04 → CV-07 T12–T14, T20–T22; CV-08 T19. Pendiente: re-validar con la cliente la versión corregida.
+
+**Evidencia:** no se tomó foto de la hoja ni se levantó acta. Las decisiones están en `Grupo4_Documentación/docs/requisitos/CR-03_decisiones_cliente_2026-12-14.md`. Para la re-validación, usar la hoja de abajo y guardar su foto en esta carpeta.
+
+*La sección siguiente es la preparación original del escenario y la hoja en blanco para la próxima sesión.*
 
 | Campo | Contenido |
 |---|---|
@@ -18,7 +26,7 @@
 
 ## Material para la sesión
 - `Grupo4_Documentación/docs/diseno/ui/PANT-02_Contratos.drawio`
-- Resultados reales de la base: `EV-02_resultados_base_de_datos.tsv` (copiados del RV v0.2, ejecución del 14/12/2026).
+- Resultados reales de la base: `EV-02_resultados_base_de_datos.tsv` (RV v0.3, tercera ejecución del 14/12/2026, después del CR-03).
 - Para mostrarlos en vivo: `Grupo4_Documentación/evidencias/verificacion/scripts/v2_2026-12-14/00_preparar.sql` y `CV-07_reglas_contratos_informes.sql` en pgAdmin (datos ficticios, se revierten al terminar).
 
 ## Hoja de registro (llenar durante la sesión)

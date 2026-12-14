@@ -51,6 +51,7 @@ REVISIÓN / PENDIENTES QUE NO DEBEN DECLARARSE COMO APROBADOS
 
 
 ACTIVIDAD 3 · VERIFICACIÓN Y VALIDACIÓN (14/12/2026)
-- docs/verificacion_validacion/Grupo4_RV.pdf   | Registro Integrado de Verificación v0.2
-- docs/verificacion_validacion/Grupo4_RVAL.pdf | Registro Integrado de Validación v0.2
+- docs/verificacion_validacion/Grupo4_RV.pdf   | Registro Integrado de Verificación v0.3
+- docs/verificacion_validacion/Grupo4_RVAL.pdf | Registro Integrado de Validación v0.3
+- docs/requisitos/CR-03_decisiones_cliente_2026-12-14.md: decisiones de la cliente
 - evidencias/verificacion/ y evidencias/validacion/: evidencias (ver evidencias/README.md)

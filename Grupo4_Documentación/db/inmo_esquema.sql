@@ -2,12 +2,12 @@
 -- PostgreSQL database dump
 --
 
-\restrict 79NzGCgCWe51QbzjyJXZ17EnB2hEErIzTGKfw8Rqp6UVQErCeKxmq7gJ8wjlH3t
+\restrict dRPyHFayqFdrQt8mmIIobTVJ8gUihaaeHbxbAz5Yq5MvrgAVcMIwIV8hEicBRZJ
 
 -- Dumped from database version 18.7
 -- Dumped by pg_dump version 18.7
 
--- Started on 2026-12-14 09:53:43
+-- Started on 2026-12-14 10:14:20
 
 SET statement_timeout = 0;
 SET lock_timeout = 0;
@@ -30,7 +30,7 @@ CREATE SCHEMA inmo;
 
 
 --
--- TOC entry 986 (class 1247 OID 16478)
+-- TOC entry 992 (class 1247 OID 16478)
 -- Name: area_vivienda; Type: TYPE; Schema: inmo; Owner: -
 --
 
@@ -48,7 +48,7 @@ CREATE TYPE inmo.area_vivienda AS ENUM (
 
 
 --
--- TOC entry 989 (class 1247 OID 16498)
+-- TOC entry 995 (class 1247 OID 16498)
 -- Name: estado_bien; Type: TYPE; Schema: inmo; Owner: -
 --
 
@@ -61,7 +61,7 @@ CREATE TYPE inmo.estado_bien AS ENUM (
 
 
 --
--- TOC entry 980 (class 1247 OID 16462)
+-- TOC entry 986 (class 1247 OID 16462)
 -- Name: estado_contrato; Type: TYPE; Schema: inmo; Owner: -
 --
 
@@ -73,7 +73,7 @@ CREATE TYPE inmo.estado_contrato AS ENUM (
 
 
 --
--- TOC entry 977 (class 1247 OID 16452)
+-- TOC entry 983 (class 1247 OID 16452)
 -- Name: estado_propiedad; Type: TYPE; Schema: inmo; Owner: -
 --
 
@@ -86,7 +86,7 @@ CREATE TYPE inmo.estado_propiedad AS ENUM (
 
 
 --
--- TOC entry 971 (class 1247 OID 16438)
+-- TOC entry 977 (class 1247 OID 16438)
 -- Name: modalidad_renta; Type: TYPE; Schema: inmo; Owner: -
 --
 
@@ -97,23 +97,7 @@ CREATE TYPE inmo.modalidad_renta AS ENUM (
 
 
 --
--- TOC entry 1050 (class 1247 OID 16987)
--- Name: modulo_sistema; Type: TYPE; Schema: inmo; Owner: -
---
-
-CREATE TYPE inmo.modulo_sistema AS ENUM (
-    'PORTAFOLIO',
-    'CONTRATOS',
-    'COMISIONES',
-    'INVENTARIO',
-    'MOVIMIENTOS',
-    'REPORTES',
-    'VALOR_AGREGADO'
-);
-
-
---
--- TOC entry 992 (class 1247 OID 16508)
+-- TOC entry 998 (class 1247 OID 16508)
 -- Name: plataforma_renta; Type: TYPE; Schema: inmo; Owner: -
 --
 
@@ -124,19 +108,19 @@ CREATE TYPE inmo.plataforma_renta AS ENUM (
 
 
 --
--- TOC entry 968 (class 1247 OID 16430)
+-- TOC entry 974 (class 1247 OID 16430)
 -- Name: rol_usuario; Type: TYPE; Schema: inmo; Owner: -
 --
 
 CREATE TYPE inmo.rol_usuario AS ENUM (
     'ADMINISTRADOR',
     'PROPIETARIO',
-    'ASISTENTE'
+    'CONTADOR'
 );
 
 
 --
--- TOC entry 974 (class 1247 OID 16444)
+-- TOC entry 980 (class 1247 OID 16444)
 -- Name: tipo_inmueble; Type: TYPE; Schema: inmo; Owner: -
 --
 
@@ -148,7 +132,7 @@ CREATE TYPE inmo.tipo_inmueble AS ENUM (
 
 
 --
--- TOC entry 983 (class 1247 OID 16470)
+-- TOC entry 989 (class 1247 OID 16470)
 -- Name: tipo_movimiento; Type: TYPE; Schema: inmo; Owner: -
 --
 
@@ -160,7 +144,7 @@ CREATE TYPE inmo.tipo_movimiento AS ENUM (
 
 
 --
--- TOC entry 332 (class 1255 OID 16855)
+-- TOC entry 333 (class 1255 OID 16855)
 -- Name: app_rol(); Type: FUNCTION; Schema: inmo; Owner: -
 --
 
@@ -171,7 +155,7 @@ CREATE FUNCTION inmo.app_rol() RETURNS inmo.rol_usuario
 
 
 --
--- TOC entry 325 (class 1255 OID 16854)
+-- TOC entry 326 (class 1255 OID 16854)
 -- Name: app_usuario(); Type: FUNCTION; Schema: inmo; Owner: -
 --
 
@@ -181,7 +165,7 @@ CREATE FUNCTION inmo.app_usuario() RETURNS integer
 
 
 --
--- TOC entry 333 (class 1255 OID 16856)
+-- TOC entry 334 (class 1255 OID 16856)
 -- Name: es_admin(); Type: FUNCTION; Schema: inmo; Owner: -
 --
 
@@ -191,21 +175,20 @@ CREATE FUNCTION inmo.es_admin() RETURNS boolean
 
 
 --
--- TOC entry 316 (class 1255 OID 17023)
--- Name: es_asistente_de(integer, inmo.modulo_sistema); Type: FUNCTION; Schema: inmo; Owner: -
+-- TOC entry 321 (class 1255 OID 17321)
+-- Name: es_contador_de(integer); Type: FUNCTION; Schema: inmo; Owner: -
 --
 
-CREATE FUNCTION inmo.es_asistente_de(p integer, p_modulo inmo.modulo_sistema) RETURNS boolean
+CREATE FUNCTION inmo.es_contador_de(p integer) RETURNS boolean
     LANGUAGE sql STABLE SECURITY DEFINER
     SET search_path TO 'inmo'
     AS $$
-  SELECT app_rol() = 'ASISTENTE' AND tiene_modulo(p_modulo)
-     AND EXISTS (SELECT 1 FROM propiedades WHERE id_propiedad = p AND id_asistente = app_usuario())
+  SELECT app_rol() = 'CONTADOR' AND EXISTS (SELECT 1 FROM propiedades WHERE id_propiedad = p AND id_contador = app_usuario())
 $$;
 
 
 --
--- TOC entry 335 (class 1255 OID 16858)
+-- TOC entry 336 (class 1255 OID 16858)
 -- Name: es_dueno(integer); Type: FUNCTION; Schema: inmo; Owner: -
 --
 
@@ -310,7 +293,27 @@ END $$;
 
 
 --
--- TOC entry 336 (class 1255 OID 16860)
+-- TOC entry 351 (class 1255 OID 17391)
+-- Name: fn_generar_avisos(); Type: FUNCTION; Schema: inmo; Owner: -
+--
+
+CREATE FUNCTION inmo.fn_generar_avisos() RETURNS integer
+    LANGUAGE plpgsql SECURITY DEFINER
+    SET search_path TO 'inmo'
+    AS $$
+DECLARE n int;
+BEGIN
+  INSERT INTO avisos_vencimiento (tipo_contrato, id_contrato, id_propiedad, nivel_dias, destinatario)
+  SELECT v.tipo, v.id_contrato, v.id_propiedad, v.nivel_aviso, trim(d)
+  FROM v_contratos_por_vencer v, unnest(string_to_array(v.destinatarios, ',')) d
+  ON CONFLICT DO NOTHING;
+  GET DIAGNOSTICS n = ROW_COUNT;
+  RETURN n;
+END $$;
+
+
+--
+-- TOC entry 337 (class 1255 OID 16860)
 -- Name: fn_login(text, text); Type: FUNCTION; Schema: inmo; Owner: -
 --
 
@@ -340,7 +343,7 @@ END $$;
 
 
 --
--- TOC entry 340 (class 1255 OID 17104)
+-- TOC entry 341 (class 1255 OID 17104)
 -- Name: fn_porcentaje_propuesto(integer, integer); Type: FUNCTION; Schema: inmo; Owner: -
 --
 
@@ -356,11 +359,34 @@ $$;
 
 
 --
--- TOC entry 341 (class 1255 OID 17115)
--- Name: fn_registrar_informe(integer, inmo.plataforma_renta, date, integer, integer, numeric, text, text); Type: FUNCTION; Schema: inmo; Owner: -
+-- TOC entry 350 (class 1255 OID 17358)
+-- Name: fn_reabrir_mes(date, integer, text); Type: FUNCTION; Schema: inmo; Owner: -
 --
 
-CREATE FUNCTION inmo.fn_registrar_informe(p_propiedad integer, p_plataforma inmo.plataforma_renta, p_periodo date, p_reservas integer, p_noches integer, p_monto numeric, p_ruta text, p_origen text DEFAULT 'ADMINISTRADOR_EXTERNO'::text) RETURNS integer
+CREATE FUNCTION inmo.fn_reabrir_mes(p_periodo date, p_propietario integer, p_motivo text) RETURNS void
+    LANGUAGE plpgsql SECURITY DEFINER
+    SET search_path TO 'inmo'
+    AS $$
+BEGIN
+  IF NOT es_admin() THEN
+    RAISE EXCEPTION 'Solo el administrador del sistema autoriza la reapertura de un mes (PD-05)';
+  END IF;
+  IF COALESCE(trim(p_motivo), '') = '' THEN
+    RAISE EXCEPTION 'La reapertura exige un motivo';
+  END IF;
+  DELETE FROM cierres_mes WHERE periodo = date_trunc('month', p_periodo::timestamp)::date AND id_propietario = p_propietario;
+  IF NOT FOUND THEN RAISE EXCEPTION 'El mes no está cerrado para ese propietario'; END IF;
+  INSERT INTO historial_cierre_periodo (periodo, propietario_id, usuario_id, accion, motivo)
+  VALUES (date_trunc('month', p_periodo::timestamp)::date, p_propietario, app_usuario(), 'REAPERTURA', p_motivo);
+END $$;
+
+
+--
+-- TOC entry 349 (class 1255 OID 17357)
+-- Name: fn_registrar_informe(integer, inmo.plataforma_renta, date, integer, integer, numeric, text, text, numeric, numeric); Type: FUNCTION; Schema: inmo; Owner: -
+--
+
+CREATE FUNCTION inmo.fn_registrar_informe(p_propiedad integer, p_plataforma inmo.plataforma_renta, p_periodo date, p_reservas integer, p_noches integer, p_monto numeric, p_ruta text, p_origen text DEFAULT 'ADMINISTRADOR_EXTERNO'::text, p_tarifa_plataforma numeric DEFAULT 0, p_tarifa_limpieza numeric DEFAULT 0) RETURNS integer
     LANGUAGE plpgsql SECURITY DEFINER
     SET search_path TO 'inmo'
     AS $$
@@ -376,20 +402,27 @@ BEGIN
   END IF;
   SELECT c.id_contrato_adm, c.porcentaje_comision INTO v_contrato, v_pct
     FROM contratos_administracion c JOIN contrato_admin_propiedad cp USING (id_contrato_adm)
-   WHERE cp.id_propiedad = p_propiedad
-     AND c.fecha_inicio <= v_fin
-     AND COALESCE(c.fecha_terminacion, c.fecha_fin) >= v_ini
+   WHERE cp.id_propiedad = p_propiedad AND c.fecha_inicio <= v_fin AND COALESCE(c.fecha_terminacion, c.fecha_fin) >= v_ini
    ORDER BY c.fecha_inicio DESC LIMIT 1;
   v_pct := COALESCE(v_pct, 0);
-  INSERT INTO informes_mensuales (id_propiedad, plataforma, periodo, reservas, noches, monto_generado, porcentaje,
-                                  ruta_archivo, cargado_por, origen, id_contrato_adm)
-  VALUES (p_propiedad, p_plataforma, v_ini, p_reservas, p_noches, p_monto, v_pct, p_ruta, app_usuario(), p_origen, v_contrato)
+  INSERT INTO informes_mensuales (id_propiedad, plataforma, periodo, reservas, noches, monto_generado, porcentaje, ruta_archivo,
+                                  cargado_por, origen, id_contrato_adm, tarifa_plataforma, tarifa_limpieza)
+  VALUES (p_propiedad, p_plataforma, v_ini, p_reservas, p_noches, p_monto, v_pct, p_ruta, app_usuario(), p_origen, v_contrato,
+          COALESCE(p_tarifa_plataforma, 0), COALESCE(p_tarifa_limpieza, 0))
   RETURNING id_informe, comision INTO v_id, v_com;
   INSERT INTO movimientos (id_propiedad, fecha, tipo, categoria, monto, descripcion, id_informe, registrado_por)
   VALUES (p_propiedad, v_fin, 'INGRESO', 'Renta temporal', p_monto, 'Informe ' || p_plataforma, v_id, app_usuario());
+  IF COALESCE(p_tarifa_plataforma, 0) > 0 THEN
+    INSERT INTO movimientos (id_propiedad, fecha, tipo, categoria, monto, descripcion, id_informe, registrado_por)
+    VALUES (p_propiedad, v_fin, 'EGRESO', 'Tarifa de plataforma', p_tarifa_plataforma, 'Informe ' || p_plataforma, v_id, app_usuario());
+  END IF;
+  IF COALESCE(p_tarifa_limpieza, 0) > 0 THEN
+    INSERT INTO movimientos (id_propiedad, fecha, tipo, categoria, monto, descripcion, id_informe, registrado_por)
+    VALUES (p_propiedad, v_fin, 'EGRESO', 'Limpieza', p_tarifa_limpieza, 'Informe ' || p_plataforma, v_id, app_usuario());
+  END IF;
   IF v_com > 0 THEN
     INSERT INTO movimientos (id_propiedad, fecha, tipo, categoria, monto, descripcion, id_informe, registrado_por)
-    VALUES (p_propiedad, v_fin, 'EGRESO', 'Comisión administrador', v_com, v_pct || ' % sobre lo generado', v_id, app_usuario());
+    VALUES (p_propiedad, v_fin, 'EGRESO', 'Comisión administrador', v_com, v_pct || ' % sobre el neto', v_id, app_usuario());
   END IF;
   RETURN v_id;
 END $$;
@@ -409,7 +442,7 @@ END $$;
 
 
 --
--- TOC entry 317 (class 1255 OID 17102)
+-- TOC entry 318 (class 1255 OID 17102)
 -- Name: fn_sync_contrato_admin(); Type: FUNCTION; Schema: inmo; Owner: -
 --
 
@@ -424,7 +457,7 @@ END $$;
 
 
 --
--- TOC entry 339 (class 1255 OID 17100)
+-- TOC entry 340 (class 1255 OID 17100)
 -- Name: fn_valida_contrato_admin_propiedad(); Type: FUNCTION; Schema: inmo; Owner: -
 --
 
@@ -465,23 +498,25 @@ END $$;
 
 
 --
--- TOC entry 314 (class 1255 OID 17020)
--- Name: fn_valida_modulo_asistente(); Type: FUNCTION; Schema: inmo; Owner: -
+-- TOC entry 348 (class 1255 OID 17326)
+-- Name: fn_valida_recibo(); Type: FUNCTION; Schema: inmo; Owner: -
 --
 
-CREATE FUNCTION inmo.fn_valida_modulo_asistente() RETURNS trigger
-    LANGUAGE plpgsql
+CREATE FUNCTION inmo.fn_valida_recibo() RETURNS trigger
+    LANGUAGE plpgsql SECURITY DEFINER
+    SET search_path TO 'inmo'
     AS $$
 BEGIN
-  IF (SELECT rol FROM inmo.usuarios WHERE id_usuario = NEW.id_usuario) <> 'ASISTENTE' THEN
-    RAISE EXCEPTION 'Solo se asignan módulos al rol asistente (RF-09)';
+  IF NOT EXISTS (SELECT 1 FROM contratos_arriendo WHERE id_contrato = NEW.id_contrato
+                 AND id_propiedad = NEW.id_propiedad AND id_arrendatario = NEW.id_arrendatario) THEN
+    RAISE EXCEPTION 'El recibo no corresponde al contrato, la propiedad y el arrendatario indicados';
   END IF;
   RETURN NEW;
 END $$;
 
 
 --
--- TOC entry 318 (class 1255 OID 16832)
+-- TOC entry 347 (class 1255 OID 16832)
 -- Name: fn_valida_roles_propiedad(); Type: FUNCTION; Schema: inmo; Owner: -
 --
 
@@ -492,15 +527,15 @@ BEGIN
   IF (SELECT rol FROM inmo.usuarios WHERE id_usuario = NEW.id_propietario) <> 'PROPIETARIO' THEN
     RAISE EXCEPTION 'El usuario % no tiene rol PROPIETARIO', NEW.id_propietario;
   END IF;
-  IF NEW.id_asistente IS NOT NULL AND (SELECT rol FROM inmo.usuarios WHERE id_usuario = NEW.id_asistente) <> 'ASISTENTE' THEN
-    RAISE EXCEPTION 'El usuario % no tiene rol ASISTENTE', NEW.id_asistente;
+  IF NEW.id_contador IS NOT NULL AND (SELECT rol FROM inmo.usuarios WHERE id_usuario = NEW.id_contador) <> 'CONTADOR' THEN
+    RAISE EXCEPTION 'El usuario % no tiene rol CONTADOR', NEW.id_contador;
   END IF;
   RETURN NEW;
 END $$;
 
 
 --
--- TOC entry 338 (class 1255 OID 17066)
+-- TOC entry 339 (class 1255 OID 17066)
 -- Name: fn_vencer_contratos(); Type: FUNCTION; Schema: inmo; Owner: -
 --
 
@@ -521,7 +556,7 @@ END $$;
 
 
 --
--- TOC entry 337 (class 1255 OID 16857)
+-- TOC entry 338 (class 1255 OID 16857)
 -- Name: puede_ver_propiedad(integer); Type: FUNCTION; Schema: inmo; Owner: -
 --
 
@@ -532,20 +567,7 @@ CREATE FUNCTION inmo.puede_ver_propiedad(p integer) RETURNS boolean
   SELECT es_admin() OR EXISTS (
     SELECT 1 FROM propiedades x WHERE x.id_propiedad = p
       AND ((app_rol() = 'PROPIETARIO' AND x.id_propietario = app_usuario())
-        OR (app_rol() = 'ASISTENTE'   AND x.id_asistente   = app_usuario())))
-$$;
-
-
---
--- TOC entry 315 (class 1255 OID 17022)
--- Name: tiene_modulo(inmo.modulo_sistema); Type: FUNCTION; Schema: inmo; Owner: -
---
-
-CREATE FUNCTION inmo.tiene_modulo(p_modulo inmo.modulo_sistema) RETURNS boolean
-    LANGUAGE sql STABLE SECURITY DEFINER
-    SET search_path TO 'inmo'
-    AS $$
-  SELECT EXISTS (SELECT 1 FROM usuario_modulo WHERE id_usuario = app_usuario() AND modulo = p_modulo)
+        OR (app_rol() = 'CONTADOR'    AND x.id_contador    = app_usuario())))
 $$;
 
 
@@ -554,7 +576,7 @@ SET default_tablespace = '';
 SET default_table_access_method = heap;
 
 --
--- TOC entry 271 (class 1259 OID 17240)
+-- TOC entry 272 (class 1259 OID 17240)
 -- Name: adecuaciones; Type: TABLE; Schema: inmo; Owner: -
 --
 
@@ -571,7 +593,7 @@ CREATE TABLE inmo.adecuaciones (
 
 
 --
--- TOC entry 270 (class 1259 OID 17239)
+-- TOC entry 271 (class 1259 OID 17239)
 -- Name: adecuaciones_id_adecuacion_seq; Type: SEQUENCE; Schema: inmo; Owner: -
 --
 
@@ -586,7 +608,7 @@ ALTER TABLE inmo.adecuaciones ALTER COLUMN id_adecuacion ADD GENERATED ALWAYS AS
 
 
 --
--- TOC entry 238 (class 1259 OID 16695)
+-- TOC entry 240 (class 1259 OID 16695)
 -- Name: administradores_externos; Type: TABLE; Schema: inmo; Owner: -
 --
 
@@ -605,8 +627,8 @@ CREATE TABLE inmo.administradores_externos (
 
 
 --
--- TOC entry 5531 (class 0 OID 0)
--- Dependencies: 238
+-- TOC entry 5552 (class 0 OID 0)
+-- Dependencies: 240
 -- Name: TABLE administradores_externos; Type: COMMENT; Schema: inmo; Owner: -
 --
 
@@ -614,7 +636,7 @@ COMMENT ON TABLE inmo.administradores_externos IS 'Property managers. No son usu
 
 
 --
--- TOC entry 237 (class 1259 OID 16694)
+-- TOC entry 239 (class 1259 OID 16694)
 -- Name: administradores_externos_id_admin_externo_seq; Type: SEQUENCE; Schema: inmo; Owner: -
 --
 
@@ -629,25 +651,27 @@ ALTER TABLE inmo.administradores_externos ALTER COLUMN id_admin_externo ADD GENE
 
 
 --
--- TOC entry 234 (class 1259 OID 16634)
+-- TOC entry 236 (class 1259 OID 16634)
 -- Name: arrendatarios; Type: TABLE; Schema: inmo; Owner: -
 --
 
 CREATE TABLE inmo.arrendatarios (
     id_arrendatario integer NOT NULL,
     nombres_completos character varying(160) NOT NULL,
-    cedula character(10) NOT NULL,
+    identificacion character varying(20) CONSTRAINT arrendatarios_cedula_not_null NOT NULL,
     correo character varying(120),
     telefono character varying(20),
     estado_civil character varying(20),
     nacionalidad character varying(40) DEFAULT 'ecuatoriana'::character varying NOT NULL,
     registrado_por integer,
-    CONSTRAINT arrendatarios_cedula_check CHECK ((cedula ~ '^[0-9]{10}$'::text))
+    tipo_identificacion character varying(10) DEFAULT 'CEDULA'::character varying NOT NULL,
+    CONSTRAINT arrendatarios_tipo_identificacion_check CHECK (((tipo_identificacion)::text = ANY ((ARRAY['CEDULA'::character varying, 'RUC'::character varying, 'PASAPORTE'::character varying])::text[]))),
+    CONSTRAINT ck_identificacion CHECK (((((tipo_identificacion)::text = 'CEDULA'::text) AND ((identificacion)::text ~ '^[0-9]{10}$'::text)) OR (((tipo_identificacion)::text = 'RUC'::text) AND ((identificacion)::text ~ '^[0-9]{13}$'::text)) OR (((tipo_identificacion)::text = 'PASAPORTE'::text) AND ((identificacion)::text ~ '^[A-Z0-9]{5,20}$'::text))))
 );
 
 
 --
--- TOC entry 233 (class 1259 OID 16633)
+-- TOC entry 235 (class 1259 OID 16633)
 -- Name: arrendatarios_id_arrendatario_seq; Type: SEQUENCE; Schema: inmo; Owner: -
 --
 
@@ -662,7 +686,41 @@ ALTER TABLE inmo.arrendatarios ALTER COLUMN id_arrendatario ADD GENERATED ALWAYS
 
 
 --
--- TOC entry 263 (class 1259 OID 17128)
+-- TOC entry 279 (class 1259 OID 17365)
+-- Name: avisos_vencimiento; Type: TABLE; Schema: inmo; Owner: -
+--
+
+CREATE TABLE inmo.avisos_vencimiento (
+    id_aviso integer NOT NULL,
+    tipo_contrato character varying(15) NOT NULL,
+    id_contrato integer NOT NULL,
+    id_propiedad integer NOT NULL,
+    nivel_dias integer NOT NULL,
+    destinatario character varying(25) NOT NULL,
+    fecha_generacion timestamp with time zone DEFAULT now() NOT NULL,
+    enviado boolean DEFAULT false NOT NULL,
+    CONSTRAINT avisos_vencimiento_destinatario_check CHECK (((destinatario)::text = ANY ((ARRAY['INQUILINO'::character varying, 'PROPIETARIO'::character varying, 'ADMINISTRADOR EXTERNO'::character varying])::text[]))),
+    CONSTRAINT avisos_vencimiento_tipo_contrato_check CHECK (((tipo_contrato)::text = ANY ((ARRAY['ARRENDAMIENTO'::character varying, 'ADMINISTRACION'::character varying])::text[])))
+);
+
+
+--
+-- TOC entry 278 (class 1259 OID 17364)
+-- Name: avisos_vencimiento_id_aviso_seq; Type: SEQUENCE; Schema: inmo; Owner: -
+--
+
+ALTER TABLE inmo.avisos_vencimiento ALTER COLUMN id_aviso ADD GENERATED ALWAYS AS IDENTITY (
+    SEQUENCE NAME inmo.avisos_vencimiento_id_aviso_seq
+    START WITH 1
+    INCREMENT BY 1
+    NO MINVALUE
+    NO MAXVALUE
+    CACHE 1
+);
+
+
+--
+-- TOC entry 264 (class 1259 OID 17128)
 -- Name: bitacora_auditoria; Type: TABLE; Schema: inmo; Owner: -
 --
 
@@ -681,7 +739,7 @@ CREATE TABLE inmo.bitacora_auditoria (
 
 
 --
--- TOC entry 262 (class 1259 OID 17127)
+-- TOC entry 263 (class 1259 OID 17127)
 -- Name: bitacora_auditoria_id_seq; Type: SEQUENCE; Schema: inmo; Owner: -
 --
 
@@ -696,7 +754,7 @@ ALTER TABLE inmo.bitacora_auditoria ALTER COLUMN id ADD GENERATED ALWAYS AS IDEN
 
 
 --
--- TOC entry 245 (class 1259 OID 16817)
+-- TOC entry 247 (class 1259 OID 16817)
 -- Name: cierres_mes; Type: TABLE; Schema: inmo; Owner: -
 --
 
@@ -710,7 +768,7 @@ CREATE TABLE inmo.cierres_mes (
 
 
 --
--- TOC entry 261 (class 1259 OID 17083)
+-- TOC entry 262 (class 1259 OID 17083)
 -- Name: contrato_admin_propiedad; Type: TABLE; Schema: inmo; Owner: -
 --
 
@@ -721,7 +779,7 @@ CREATE TABLE inmo.contrato_admin_propiedad (
 
 
 --
--- TOC entry 240 (class 1259 OID 16711)
+-- TOC entry 242 (class 1259 OID 16711)
 -- Name: contratos_administracion; Type: TABLE; Schema: inmo; Owner: -
 --
 
@@ -750,7 +808,7 @@ CREATE TABLE inmo.contratos_administracion (
 
 
 --
--- TOC entry 239 (class 1259 OID 16710)
+-- TOC entry 241 (class 1259 OID 16710)
 -- Name: contratos_administracion_id_contrato_adm_seq; Type: SEQUENCE; Schema: inmo; Owner: -
 --
 
@@ -765,7 +823,7 @@ ALTER TABLE inmo.contratos_administracion ALTER COLUMN id_contrato_adm ADD GENER
 
 
 --
--- TOC entry 236 (class 1259 OID 16653)
+-- TOC entry 238 (class 1259 OID 16653)
 -- Name: contratos_arriendo; Type: TABLE; Schema: inmo; Owner: -
 --
 
@@ -791,16 +849,18 @@ CREATE TABLE inmo.contratos_arriendo (
     fecha_emision date,
     fecha_terminacion date,
     motivo_terminacion character varying(200),
+    penalizacion numeric(14,2),
     CONSTRAINT ck_garantia_max CHECK ((garantia <= (canon * (2)::numeric))),
     CONSTRAINT contratos_arriendo_canon_check CHECK ((canon > (0)::numeric)),
     CONSTRAINT contratos_arriendo_dia_pago_check CHECK (((dia_pago >= 1) AND (dia_pago <= 28))),
     CONSTRAINT contratos_arriendo_garantia_check CHECK ((garantia >= (0)::numeric)),
+    CONSTRAINT contratos_arriendo_penalizacion_check CHECK ((penalizacion >= (0)::numeric)),
     CONSTRAINT contratos_arriendo_periodicidad_pago_check CHECK (((periodicidad_pago)::text = ANY ((ARRAY['MENSUAL'::character varying, 'BIMESTRAL'::character varying, 'TRIMESTRAL'::character varying, 'SEMESTRAL'::character varying, 'ANUAL'::character varying])::text[])))
 );
 
 
 --
--- TOC entry 235 (class 1259 OID 16652)
+-- TOC entry 237 (class 1259 OID 16652)
 -- Name: contratos_arriendo_id_contrato_seq; Type: SEQUENCE; Schema: inmo; Owner: -
 --
 
@@ -815,7 +875,7 @@ ALTER TABLE inmo.contratos_arriendo ALTER COLUMN id_contrato ADD GENERATED ALWAY
 
 
 --
--- TOC entry 267 (class 1259 OID 17173)
+-- TOC entry 268 (class 1259 OID 17173)
 -- Name: documentos; Type: TABLE; Schema: inmo; Owner: -
 --
 
@@ -842,7 +902,7 @@ CREATE TABLE inmo.documentos (
 
 
 --
--- TOC entry 266 (class 1259 OID 17172)
+-- TOC entry 267 (class 1259 OID 17172)
 -- Name: documentos_id_documento_seq; Type: SEQUENCE; Schema: inmo; Owner: -
 --
 
@@ -857,7 +917,7 @@ ALTER TABLE inmo.documentos ALTER COLUMN id_documento ADD GENERATED ALWAYS AS ID
 
 
 --
--- TOC entry 269 (class 1259 OID 17206)
+-- TOC entry 270 (class 1259 OID 17206)
 -- Name: facturas_admin; Type: TABLE; Schema: inmo; Owner: -
 --
 
@@ -877,7 +937,7 @@ CREATE TABLE inmo.facturas_admin (
 
 
 --
--- TOC entry 268 (class 1259 OID 17205)
+-- TOC entry 269 (class 1259 OID 17205)
 -- Name: facturas_admin_id_factura_seq; Type: SEQUENCE; Schema: inmo; Owner: -
 --
 
@@ -892,7 +952,7 @@ ALTER TABLE inmo.facturas_admin ALTER COLUMN id_factura ADD GENERATED ALWAYS AS 
 
 
 --
--- TOC entry 265 (class 1259 OID 17143)
+-- TOC entry 266 (class 1259 OID 17143)
 -- Name: historial_cierre_periodo; Type: TABLE; Schema: inmo; Owner: -
 --
 
@@ -909,7 +969,7 @@ CREATE TABLE inmo.historial_cierre_periodo (
 
 
 --
--- TOC entry 264 (class 1259 OID 17142)
+-- TOC entry 265 (class 1259 OID 17142)
 -- Name: historial_cierre_periodo_id_seq; Type: SEQUENCE; Schema: inmo; Owner: -
 --
 
@@ -924,7 +984,7 @@ ALTER TABLE inmo.historial_cierre_periodo ALTER COLUMN id ADD GENERATED ALWAYS A
 
 
 --
--- TOC entry 242 (class 1259 OID 16751)
+-- TOC entry 244 (class 1259 OID 16751)
 -- Name: informes_mensuales; Type: TABLE; Schema: inmo; Owner: -
 --
 
@@ -940,19 +1000,25 @@ CREATE TABLE inmo.informes_mensuales (
     ruta_archivo character varying(255),
     cargado_por integer NOT NULL,
     fecha_carga timestamp with time zone DEFAULT now() NOT NULL,
-    comision numeric(14,2) GENERATED ALWAYS AS (round(((monto_generado * porcentaje) / (100)::numeric), 2)) STORED,
     origen character varying(30) DEFAULT 'ADMINISTRADOR_EXTERNO'::character varying NOT NULL,
     id_contrato_adm integer,
+    tarifa_plataforma numeric(14,2) DEFAULT 0 NOT NULL,
+    tarifa_limpieza numeric(14,2) DEFAULT 0 NOT NULL,
+    base_comision numeric(14,2) GENERATED ALWAYS AS (((monto_generado - tarifa_plataforma) - tarifa_limpieza)) STORED,
+    comision numeric(14,2) GENERATED ALWAYS AS (round(((((monto_generado - tarifa_plataforma) - tarifa_limpieza) * porcentaje) / (100)::numeric), 2)) STORED,
+    CONSTRAINT ck_tarifas_menores_monto CHECK (((tarifa_plataforma + tarifa_limpieza) <= monto_generado)),
     CONSTRAINT informes_mensuales_monto_generado_check CHECK ((monto_generado >= (0)::numeric)),
     CONSTRAINT informes_mensuales_noches_check CHECK (((noches >= 0) AND (noches <= 31))),
     CONSTRAINT informes_mensuales_origen_check CHECK (((origen)::text = ANY ((ARRAY['ADMINISTRADOR_EXTERNO'::character varying, 'PLATAFORMA'::character varying])::text[]))),
     CONSTRAINT informes_mensuales_periodo_check CHECK ((EXTRACT(day FROM periodo) = (1)::numeric)),
-    CONSTRAINT informes_mensuales_reservas_check CHECK ((reservas >= 0))
+    CONSTRAINT informes_mensuales_reservas_check CHECK ((reservas >= 0)),
+    CONSTRAINT informes_mensuales_tarifa_limpieza_check CHECK ((tarifa_limpieza >= (0)::numeric)),
+    CONSTRAINT informes_mensuales_tarifa_plataforma_check CHECK ((tarifa_plataforma >= (0)::numeric))
 );
 
 
 --
--- TOC entry 241 (class 1259 OID 16750)
+-- TOC entry 243 (class 1259 OID 16750)
 -- Name: informes_mensuales_id_informe_seq; Type: SEQUENCE; Schema: inmo; Owner: -
 --
 
@@ -967,7 +1033,7 @@ ALTER TABLE inmo.informes_mensuales ALTER COLUMN id_informe ADD GENERATED ALWAYS
 
 
 --
--- TOC entry 232 (class 1259 OID 16608)
+-- TOC entry 234 (class 1259 OID 16608)
 -- Name: inventario_bienes; Type: TABLE; Schema: inmo; Owner: -
 --
 
@@ -990,7 +1056,7 @@ CREATE TABLE inmo.inventario_bienes (
 
 
 --
--- TOC entry 231 (class 1259 OID 16607)
+-- TOC entry 233 (class 1259 OID 16607)
 -- Name: inventario_bienes_id_bien_seq; Type: SEQUENCE; Schema: inmo; Owner: -
 --
 
@@ -1005,7 +1071,7 @@ ALTER TABLE inmo.inventario_bienes ALTER COLUMN id_bien ADD GENERATED ALWAYS AS 
 
 
 --
--- TOC entry 244 (class 1259 OID 16785)
+-- TOC entry 246 (class 1259 OID 16785)
 -- Name: movimientos; Type: TABLE; Schema: inmo; Owner: -
 --
 
@@ -1026,7 +1092,7 @@ CREATE TABLE inmo.movimientos (
 
 
 --
--- TOC entry 243 (class 1259 OID 16784)
+-- TOC entry 245 (class 1259 OID 16784)
 -- Name: movimientos_id_movimiento_seq; Type: SEQUENCE; Schema: inmo; Owner: -
 --
 
@@ -1041,7 +1107,7 @@ ALTER TABLE inmo.movimientos ALTER COLUMN id_movimiento ADD GENERATED ALWAYS AS 
 
 
 --
--- TOC entry 260 (class 1259 OID 17067)
+-- TOC entry 261 (class 1259 OID 17067)
 -- Name: parametros; Type: TABLE; Schema: inmo; Owner: -
 --
 
@@ -1055,7 +1121,7 @@ CREATE TABLE inmo.parametros (
 
 
 --
--- TOC entry 228 (class 1259 OID 16544)
+-- TOC entry 230 (class 1259 OID 16544)
 -- Name: seq_codigo_propiedad; Type: SEQUENCE; Schema: inmo; Owner: -
 --
 
@@ -1068,7 +1134,7 @@ CREATE SEQUENCE inmo.seq_codigo_propiedad
 
 
 --
--- TOC entry 230 (class 1259 OID 16546)
+-- TOC entry 232 (class 1259 OID 16546)
 -- Name: propiedades; Type: TABLE; Schema: inmo; Owner: -
 --
 
@@ -1076,7 +1142,7 @@ CREATE TABLE inmo.propiedades (
     id_propiedad integer NOT NULL,
     codigo character varying(10) DEFAULT ('P-'::text || lpad((nextval('inmo.seq_codigo_propiedad'::regclass))::text, 2, '0'::text)) NOT NULL,
     id_propietario integer NOT NULL,
-    id_asistente integer,
+    id_contador integer,
     nombre character varying(80) NOT NULL,
     tipo inmo.tipo_inmueble DEFAULT 'CASA'::inmo.tipo_inmueble NOT NULL,
     modalidad inmo.modalidad_renta NOT NULL,
@@ -1112,7 +1178,7 @@ CREATE TABLE inmo.propiedades (
 
 
 --
--- TOC entry 229 (class 1259 OID 16545)
+-- TOC entry 231 (class 1259 OID 16545)
 -- Name: propiedades_id_propiedad_seq; Type: SEQUENCE; Schema: inmo; Owner: -
 --
 
@@ -1127,7 +1193,7 @@ ALTER TABLE inmo.propiedades ALTER COLUMN id_propiedad ADD GENERATED ALWAYS AS I
 
 
 --
--- TOC entry 247 (class 1259 OID 16892)
+-- TOC entry 249 (class 1259 OID 16892)
 -- Name: recibos; Type: TABLE; Schema: inmo; Owner: -
 --
 
@@ -1146,8 +1212,8 @@ CREATE TABLE inmo.recibos (
 
 
 --
--- TOC entry 5556 (class 0 OID 0)
--- Dependencies: 247
+-- TOC entry 5578 (class 0 OID 0)
+-- Dependencies: 249
 -- Name: TABLE recibos; Type: COMMENT; Schema: inmo; Owner: -
 --
 
@@ -1155,7 +1221,7 @@ COMMENT ON TABLE inmo.recibos IS 'RECIBO del diagrama E-R: el propietario genera
 
 
 --
--- TOC entry 246 (class 1259 OID 16891)
+-- TOC entry 248 (class 1259 OID 16891)
 -- Name: recibos_id_recibo_seq; Type: SEQUENCE; Schema: inmo; Owner: -
 --
 
@@ -1170,20 +1236,7 @@ ALTER TABLE inmo.recibos ALTER COLUMN id_recibo ADD GENERATED BY DEFAULT AS IDEN
 
 
 --
--- TOC entry 259 (class 1259 OID 17001)
--- Name: usuario_modulo; Type: TABLE; Schema: inmo; Owner: -
---
-
-CREATE TABLE inmo.usuario_modulo (
-    id_usuario integer NOT NULL,
-    modulo inmo.modulo_sistema NOT NULL,
-    asignado_por integer,
-    fecha_asignacion timestamp with time zone DEFAULT now() NOT NULL
-);
-
-
---
--- TOC entry 227 (class 1259 OID 16514)
+-- TOC entry 229 (class 1259 OID 16514)
 -- Name: usuarios; Type: TABLE; Schema: inmo; Owner: -
 --
 
@@ -1207,8 +1260,8 @@ CREATE TABLE inmo.usuarios (
 
 
 --
--- TOC entry 5559 (class 0 OID 0)
--- Dependencies: 227
+-- TOC entry 5580 (class 0 OID 0)
+-- Dependencies: 229
 -- Name: TABLE usuarios; Type: COMMENT; Schema: inmo; Owner: -
 --
 
@@ -1216,7 +1269,7 @@ COMMENT ON TABLE inmo.usuarios IS 'Cuentas de acceso. Los propietarios los crea 
 
 
 --
--- TOC entry 226 (class 1259 OID 16513)
+-- TOC entry 228 (class 1259 OID 16513)
 -- Name: usuarios_id_usuario_seq; Type: SEQUENCE; Schema: inmo; Owner: -
 --
 
@@ -1231,45 +1284,74 @@ ALTER TABLE inmo.usuarios ALTER COLUMN id_usuario ADD GENERATED ALWAYS AS IDENTI
 
 
 --
--- TOC entry 274 (class 1259 OID 17294)
+-- TOC entry 277 (class 1259 OID 17359)
 -- Name: v_contratos_por_vencer; Type: VIEW; Schema: inmo; Owner: -
 --
 
 CREATE VIEW inmo.v_contratos_por_vencer WITH (security_invoker='true') AS
- SELECT 'ARRENDAMIENTO'::text AS tipo,
+ WITH par AS (
+         SELECT array_agg((x.x)::integer ORDER BY (x.x)::integer DESC) AS dias
+           FROM inmo.parametros,
+            LATERAL unnest(string_to_array((parametros.valor)::text, ','::text)) x(x)
+          WHERE ((parametros.clave)::text = 'dias_alerta_vencimiento'::text)
+        ), c AS (
+         SELECT 'ARRENDAMIENTO'::text AS tipo,
+            c_1.id_contrato,
+            c_1.numero,
+            p.id_propiedad,
+            p.codigo,
+            p.nombre,
+            a.nombres_completos AS contraparte,
+            c_1.fecha_fin,
+            (c_1.fecha_fin - CURRENT_DATE) AS dias
+           FROM ((inmo.contratos_arriendo c_1
+             JOIN inmo.propiedades p USING (id_propiedad))
+             JOIN inmo.arrendatarios a USING (id_arrendatario))
+          WHERE (c_1.estado = 'VIGENTE'::inmo.estado_contrato)
+        UNION ALL
+         SELECT 'ADMINISTRACION'::text,
+            c_1.id_contrato_adm,
+            c_1.numero,
+            p.id_propiedad,
+            p.codigo,
+            p.nombre,
+            x.razon_social,
+            c_1.fecha_fin,
+            (c_1.fecha_fin - CURRENT_DATE)
+           FROM (((inmo.contratos_administracion c_1
+             JOIN inmo.contrato_admin_propiedad cp USING (id_contrato_adm))
+             JOIN inmo.propiedades p ON ((p.id_propiedad = cp.id_propiedad)))
+             JOIN inmo.administradores_externos x USING (id_admin_externo))
+          WHERE (c_1.estado = 'VIGENTE'::inmo.estado_contrato)
+        )
+ SELECT c.tipo,
+    c.id_contrato,
     c.numero,
-    p.codigo,
-    p.nombre,
-    a.nombres_completos AS contraparte,
+    c.id_propiedad,
+    c.codigo,
+    c.nombre,
+    c.contraparte,
     c.fecha_fin,
-    (c.fecha_fin - CURRENT_DATE) AS dias,
-    (((c.destino)::text = 'VIVIENDA'::text) AND (c.plazo_meses < 24)) AS alerta_plazo_menor_24_meses
-   FROM ((inmo.contratos_arriendo c
-     JOIN inmo.propiedades p USING (id_propiedad))
-     JOIN inmo.arrendatarios a USING (id_arrendatario))
-  WHERE ((c.estado = 'VIGENTE'::inmo.estado_contrato) AND ((c.fecha_fin - CURRENT_DATE) <= ( SELECT (parametros.valor)::integer AS valor
-           FROM inmo.parametros
-          WHERE ((parametros.clave)::text = 'dias_alerta_vencimiento'::text))))
-UNION ALL
- SELECT 'ADMINISTRACION'::text AS tipo,
-    c.numero,
-    p.codigo,
-    p.nombre,
-    x.razon_social AS contraparte,
-    c.fecha_fin,
-    (c.fecha_fin - CURRENT_DATE) AS dias,
-    false AS alerta_plazo_menor_24_meses
-   FROM (((inmo.contratos_administracion c
-     JOIN inmo.contrato_admin_propiedad cp USING (id_contrato_adm))
-     JOIN inmo.propiedades p ON ((p.id_propiedad = cp.id_propiedad)))
-     JOIN inmo.administradores_externos x USING (id_admin_externo))
-  WHERE ((c.estado = 'VIGENTE'::inmo.estado_contrato) AND ((c.fecha_fin - CURRENT_DATE) <= ( SELECT (parametros.valor)::integer AS valor
-           FROM inmo.parametros
-          WHERE ((parametros.clave)::text = 'dias_alerta_vencimiento'::text))));
+    c.dias,
+    ( SELECT min(d.d) AS min
+           FROM unnest(par.dias) d(d)
+          WHERE (c.dias <= d.d)) AS nivel_aviso,
+        CASE
+            WHEN (c.dias <= ( SELECT min(d.d) AS min
+               FROM unnest(par.dias) d(d))) THEN
+            CASE c.tipo
+                WHEN 'ARRENDAMIENTO'::text THEN 'INQUILINO, PROPIETARIO'::text
+                ELSE 'PROPIETARIO, ADMINISTRADOR EXTERNO'::text
+            END
+            ELSE 'PROPIETARIO'::text
+        END AS destinatarios
+   FROM c,
+    par
+  WHERE (c.dias <= par.dias[1]);
 
 
 --
--- TOC entry 272 (class 1259 OID 17285)
+-- TOC entry 273 (class 1259 OID 17285)
 -- Name: v_finanzas_mensuales; Type: VIEW; Schema: inmo; Owner: -
 --
 
@@ -1290,7 +1372,7 @@ CREATE VIEW inmo.v_finanzas_mensuales WITH (security_invoker='true') AS
 
 
 --
--- TOC entry 273 (class 1259 OID 17290)
+-- TOC entry 274 (class 1259 OID 17290)
 -- Name: v_inventario_valorizado; Type: VIEW; Schema: inmo; Owner: -
 --
 
@@ -1355,7 +1437,7 @@ CREATE VIEW inmo.v_rentabilidad_porcentaje WITH (security_invoker='true') AS
 
 
 --
--- TOC entry 5242 (class 2606 OID 17253)
+-- TOC entry 5258 (class 2606 OID 17253)
 -- Name: adecuaciones adecuaciones_pkey; Type: CONSTRAINT; Schema: inmo; Owner: -
 --
 
@@ -1364,7 +1446,7 @@ ALTER TABLE ONLY inmo.adecuaciones
 
 
 --
--- TOC entry 5203 (class 2606 OID 16707)
+-- TOC entry 5221 (class 2606 OID 16707)
 -- Name: administradores_externos administradores_externos_pkey; Type: CONSTRAINT; Schema: inmo; Owner: -
 --
 
@@ -1373,7 +1455,7 @@ ALTER TABLE ONLY inmo.administradores_externos
 
 
 --
--- TOC entry 5205 (class 2606 OID 16709)
+-- TOC entry 5223 (class 2606 OID 16709)
 -- Name: administradores_externos administradores_externos_ruc_key; Type: CONSTRAINT; Schema: inmo; Owner: -
 --
 
@@ -1382,16 +1464,16 @@ ALTER TABLE ONLY inmo.administradores_externos
 
 
 --
--- TOC entry 5194 (class 2606 OID 16646)
--- Name: arrendatarios arrendatarios_cedula_key; Type: CONSTRAINT; Schema: inmo; Owner: -
+-- TOC entry 5212 (class 2606 OID 17330)
+-- Name: arrendatarios arrendatarios_identificacion_key; Type: CONSTRAINT; Schema: inmo; Owner: -
 --
 
 ALTER TABLE ONLY inmo.arrendatarios
-    ADD CONSTRAINT arrendatarios_cedula_key UNIQUE (cedula);
+    ADD CONSTRAINT arrendatarios_identificacion_key UNIQUE (identificacion);
 
 
 --
--- TOC entry 5196 (class 2606 OID 16644)
+-- TOC entry 5214 (class 2606 OID 16644)
 -- Name: arrendatarios arrendatarios_pkey; Type: CONSTRAINT; Schema: inmo; Owner: -
 --
 
@@ -1400,7 +1482,25 @@ ALTER TABLE ONLY inmo.arrendatarios
 
 
 --
--- TOC entry 5231 (class 2606 OID 17140)
+-- TOC entry 5260 (class 2606 OID 17381)
+-- Name: avisos_vencimiento avisos_vencimiento_pkey; Type: CONSTRAINT; Schema: inmo; Owner: -
+--
+
+ALTER TABLE ONLY inmo.avisos_vencimiento
+    ADD CONSTRAINT avisos_vencimiento_pkey PRIMARY KEY (id_aviso);
+
+
+--
+-- TOC entry 5262 (class 2606 OID 17383)
+-- Name: avisos_vencimiento avisos_vencimiento_tipo_contrato_id_contrato_nivel_dias_des_key; Type: CONSTRAINT; Schema: inmo; Owner: -
+--
+
+ALTER TABLE ONLY inmo.avisos_vencimiento
+    ADD CONSTRAINT avisos_vencimiento_tipo_contrato_id_contrato_nivel_dias_des_key UNIQUE (tipo_contrato, id_contrato, nivel_dias, destinatario);
+
+
+--
+-- TOC entry 5247 (class 2606 OID 17140)
 -- Name: bitacora_auditoria bitacora_auditoria_pkey; Type: CONSTRAINT; Schema: inmo; Owner: -
 --
 
@@ -1409,7 +1509,7 @@ ALTER TABLE ONLY inmo.bitacora_auditoria
 
 
 --
--- TOC entry 5219 (class 2606 OID 17124)
+-- TOC entry 5237 (class 2606 OID 17124)
 -- Name: cierres_mes cierres_mes_pkey; Type: CONSTRAINT; Schema: inmo; Owner: -
 --
 
@@ -1418,7 +1518,16 @@ ALTER TABLE ONLY inmo.cierres_mes
 
 
 --
--- TOC entry 5156 (class 2606 OID 17062)
+-- TOC entry 5160 (class 2606 OID 17342)
+-- Name: contratos_arriendo ck_plazo_vivienda_penalizacion; Type: CHECK CONSTRAINT; Schema: inmo; Owner: -
+--
+
+ALTER TABLE inmo.contratos_arriendo
+    ADD CONSTRAINT ck_plazo_vivienda_penalizacion CHECK ((((destino)::text <> 'VIVIENDA'::text) OR (plazo_meses >= 24) OR (COALESCE(penalizacion, (0)::numeric) > (0)::numeric))) NOT VALID;
+
+
+--
+-- TOC entry 5169 (class 2606 OID 17062)
 -- Name: contratos_administracion ck_terminacion_adm; Type: CHECK CONSTRAINT; Schema: inmo; Owner: -
 --
 
@@ -1427,7 +1536,7 @@ ALTER TABLE inmo.contratos_administracion
 
 
 --
--- TOC entry 5149 (class 2606 OID 17061)
+-- TOC entry 5161 (class 2606 OID 17061)
 -- Name: contratos_arriendo ck_terminacion_arriendo; Type: CHECK CONSTRAINT; Schema: inmo; Owner: -
 --
 
@@ -1436,7 +1545,7 @@ ALTER TABLE inmo.contratos_arriendo
 
 
 --
--- TOC entry 5229 (class 2606 OID 17089)
+-- TOC entry 5245 (class 2606 OID 17089)
 -- Name: contrato_admin_propiedad contrato_admin_propiedad_pkey; Type: CONSTRAINT; Schema: inmo; Owner: -
 --
 
@@ -1445,7 +1554,7 @@ ALTER TABLE ONLY inmo.contrato_admin_propiedad
 
 
 --
--- TOC entry 5207 (class 2606 OID 16738)
+-- TOC entry 5225 (class 2606 OID 16738)
 -- Name: contratos_administracion contratos_administracion_numero_key; Type: CONSTRAINT; Schema: inmo; Owner: -
 --
 
@@ -1454,7 +1563,7 @@ ALTER TABLE ONLY inmo.contratos_administracion
 
 
 --
--- TOC entry 5209 (class 2606 OID 16736)
+-- TOC entry 5227 (class 2606 OID 16736)
 -- Name: contratos_administracion contratos_administracion_pkey; Type: CONSTRAINT; Schema: inmo; Owner: -
 --
 
@@ -1463,7 +1572,7 @@ ALTER TABLE ONLY inmo.contratos_administracion
 
 
 --
--- TOC entry 5198 (class 2606 OID 16682)
+-- TOC entry 5216 (class 2606 OID 16682)
 -- Name: contratos_arriendo contratos_arriendo_numero_key; Type: CONSTRAINT; Schema: inmo; Owner: -
 --
 
@@ -1472,7 +1581,7 @@ ALTER TABLE ONLY inmo.contratos_arriendo
 
 
 --
--- TOC entry 5200 (class 2606 OID 16680)
+-- TOC entry 5218 (class 2606 OID 16680)
 -- Name: contratos_arriendo contratos_arriendo_pkey; Type: CONSTRAINT; Schema: inmo; Owner: -
 --
 
@@ -1481,7 +1590,7 @@ ALTER TABLE ONLY inmo.contratos_arriendo
 
 
 --
--- TOC entry 5236 (class 2606 OID 17194)
+-- TOC entry 5252 (class 2606 OID 17194)
 -- Name: documentos documentos_pkey; Type: CONSTRAINT; Schema: inmo; Owner: -
 --
 
@@ -1490,7 +1599,7 @@ ALTER TABLE ONLY inmo.documentos
 
 
 --
--- TOC entry 5238 (class 2606 OID 17223)
+-- TOC entry 5254 (class 2606 OID 17223)
 -- Name: facturas_admin facturas_admin_id_contrato_adm_numero_key; Type: CONSTRAINT; Schema: inmo; Owner: -
 --
 
@@ -1499,7 +1608,7 @@ ALTER TABLE ONLY inmo.facturas_admin
 
 
 --
--- TOC entry 5240 (class 2606 OID 17221)
+-- TOC entry 5256 (class 2606 OID 17221)
 -- Name: facturas_admin facturas_admin_pkey; Type: CONSTRAINT; Schema: inmo; Owner: -
 --
 
@@ -1508,7 +1617,7 @@ ALTER TABLE ONLY inmo.facturas_admin
 
 
 --
--- TOC entry 5234 (class 2606 OID 17155)
+-- TOC entry 5250 (class 2606 OID 17155)
 -- Name: historial_cierre_periodo historial_cierre_periodo_pkey; Type: CONSTRAINT; Schema: inmo; Owner: -
 --
 
@@ -1517,7 +1626,7 @@ ALTER TABLE ONLY inmo.historial_cierre_periodo
 
 
 --
--- TOC entry 5212 (class 2606 OID 16773)
+-- TOC entry 5230 (class 2606 OID 16773)
 -- Name: informes_mensuales informes_mensuales_id_propiedad_plataforma_periodo_key; Type: CONSTRAINT; Schema: inmo; Owner: -
 --
 
@@ -1526,7 +1635,7 @@ ALTER TABLE ONLY inmo.informes_mensuales
 
 
 --
--- TOC entry 5214 (class 2606 OID 16771)
+-- TOC entry 5232 (class 2606 OID 16771)
 -- Name: informes_mensuales informes_mensuales_pkey; Type: CONSTRAINT; Schema: inmo; Owner: -
 --
 
@@ -1535,7 +1644,7 @@ ALTER TABLE ONLY inmo.informes_mensuales
 
 
 --
--- TOC entry 5191 (class 2606 OID 16626)
+-- TOC entry 5209 (class 2606 OID 16626)
 -- Name: inventario_bienes inventario_bienes_pkey; Type: CONSTRAINT; Schema: inmo; Owner: -
 --
 
@@ -1544,7 +1653,7 @@ ALTER TABLE ONLY inmo.inventario_bienes
 
 
 --
--- TOC entry 5217 (class 2606 OID 16800)
+-- TOC entry 5235 (class 2606 OID 16800)
 -- Name: movimientos movimientos_pkey; Type: CONSTRAINT; Schema: inmo; Owner: -
 --
 
@@ -1553,7 +1662,7 @@ ALTER TABLE ONLY inmo.movimientos
 
 
 --
--- TOC entry 5227 (class 2606 OID 17075)
+-- TOC entry 5243 (class 2606 OID 17075)
 -- Name: parametros parametros_pkey; Type: CONSTRAINT; Schema: inmo; Owner: -
 --
 
@@ -1562,7 +1671,7 @@ ALTER TABLE ONLY inmo.parametros
 
 
 --
--- TOC entry 5187 (class 2606 OID 16589)
+-- TOC entry 5205 (class 2606 OID 16589)
 -- Name: propiedades propiedades_codigo_key; Type: CONSTRAINT; Schema: inmo; Owner: -
 --
 
@@ -1571,7 +1680,7 @@ ALTER TABLE ONLY inmo.propiedades
 
 
 --
--- TOC entry 5189 (class 2606 OID 16587)
+-- TOC entry 5207 (class 2606 OID 16587)
 -- Name: propiedades propiedades_pkey; Type: CONSTRAINT; Schema: inmo; Owner: -
 --
 
@@ -1580,7 +1689,7 @@ ALTER TABLE ONLY inmo.propiedades
 
 
 --
--- TOC entry 5221 (class 2606 OID 16909)
+-- TOC entry 5239 (class 2606 OID 16909)
 -- Name: recibos recibos_numero_recibo_key; Type: CONSTRAINT; Schema: inmo; Owner: -
 --
 
@@ -1589,7 +1698,7 @@ ALTER TABLE ONLY inmo.recibos
 
 
 --
--- TOC entry 5223 (class 2606 OID 16907)
+-- TOC entry 5241 (class 2606 OID 16907)
 -- Name: recibos recibos_pkey; Type: CONSTRAINT; Schema: inmo; Owner: -
 --
 
@@ -1598,16 +1707,7 @@ ALTER TABLE ONLY inmo.recibos
 
 
 --
--- TOC entry 5225 (class 2606 OID 17009)
--- Name: usuario_modulo usuario_modulo_pkey; Type: CONSTRAINT; Schema: inmo; Owner: -
---
-
-ALTER TABLE ONLY inmo.usuario_modulo
-    ADD CONSTRAINT usuario_modulo_pkey PRIMARY KEY (id_usuario, modulo);
-
-
---
--- TOC entry 5177 (class 2606 OID 16536)
+-- TOC entry 5195 (class 2606 OID 16536)
 -- Name: usuarios usuarios_cedula_key; Type: CONSTRAINT; Schema: inmo; Owner: -
 --
 
@@ -1616,7 +1716,7 @@ ALTER TABLE ONLY inmo.usuarios
 
 
 --
--- TOC entry 5179 (class 2606 OID 16538)
+-- TOC entry 5197 (class 2606 OID 16538)
 -- Name: usuarios usuarios_correo_key; Type: CONSTRAINT; Schema: inmo; Owner: -
 --
 
@@ -1625,7 +1725,7 @@ ALTER TABLE ONLY inmo.usuarios
 
 
 --
--- TOC entry 5181 (class 2606 OID 16532)
+-- TOC entry 5199 (class 2606 OID 16532)
 -- Name: usuarios usuarios_pkey; Type: CONSTRAINT; Schema: inmo; Owner: -
 --
 
@@ -1634,7 +1734,7 @@ ALTER TABLE ONLY inmo.usuarios
 
 
 --
--- TOC entry 5183 (class 2606 OID 16534)
+-- TOC entry 5201 (class 2606 OID 16534)
 -- Name: usuarios usuarios_usuario_key; Type: CONSTRAINT; Schema: inmo; Owner: -
 --
 
@@ -1643,7 +1743,7 @@ ALTER TABLE ONLY inmo.usuarios
 
 
 --
--- TOC entry 5232 (class 1259 OID 17141)
+-- TOC entry 5248 (class 1259 OID 17141)
 -- Name: ix_bitacora_filtros; Type: INDEX; Schema: inmo; Owner: -
 --
 
@@ -1651,7 +1751,7 @@ CREATE INDEX ix_bitacora_filtros ON inmo.bitacora_auditoria USING btree (usuario
 
 
 --
--- TOC entry 5192 (class 1259 OID 16632)
+-- TOC entry 5210 (class 1259 OID 16632)
 -- Name: ix_inv_propiedad; Type: INDEX; Schema: inmo; Owner: -
 --
 
@@ -1659,7 +1759,7 @@ CREATE INDEX ix_inv_propiedad ON inmo.inventario_bienes USING btree (id_propieda
 
 
 --
--- TOC entry 5215 (class 1259 OID 16816)
+-- TOC entry 5233 (class 1259 OID 16816)
 -- Name: ix_mov_prop_periodo; Type: INDEX; Schema: inmo; Owner: -
 --
 
@@ -1667,15 +1767,15 @@ CREATE INDEX ix_mov_prop_periodo ON inmo.movimientos USING btree (id_propiedad, 
 
 
 --
--- TOC entry 5184 (class 1259 OID 16606)
--- Name: ix_prop_asistente; Type: INDEX; Schema: inmo; Owner: -
+-- TOC entry 5202 (class 1259 OID 16606)
+-- Name: ix_prop_contador; Type: INDEX; Schema: inmo; Owner: -
 --
 
-CREATE INDEX ix_prop_asistente ON inmo.propiedades USING btree (id_asistente);
+CREATE INDEX ix_prop_contador ON inmo.propiedades USING btree (id_contador);
 
 
 --
--- TOC entry 5185 (class 1259 OID 16605)
+-- TOC entry 5203 (class 1259 OID 16605)
 -- Name: ix_prop_propietario; Type: INDEX; Schema: inmo; Owner: -
 --
 
@@ -1683,7 +1783,7 @@ CREATE INDEX ix_prop_propietario ON inmo.propiedades USING btree (id_propietario
 
 
 --
--- TOC entry 5210 (class 1259 OID 16749)
+-- TOC entry 5228 (class 1259 OID 16749)
 -- Name: ux_adm_vigente; Type: INDEX; Schema: inmo; Owner: -
 --
 
@@ -1691,7 +1791,7 @@ CREATE UNIQUE INDEX ux_adm_vigente ON inmo.contratos_administracion USING btree 
 
 
 --
--- TOC entry 5201 (class 1259 OID 16693)
+-- TOC entry 5219 (class 1259 OID 16693)
 -- Name: ux_arriendo_vigente; Type: INDEX; Schema: inmo; Owner: -
 --
 
@@ -1699,7 +1799,7 @@ CREATE UNIQUE INDEX ux_arriendo_vigente ON inmo.contratos_arriendo USING btree (
 
 
 --
--- TOC entry 5302 (class 2620 OID 17282)
+-- TOC entry 5322 (class 2620 OID 17282)
 -- Name: adecuaciones tg_aud_adecuaciones; Type: TRIGGER; Schema: inmo; Owner: -
 --
 
@@ -1707,7 +1807,7 @@ CREATE TRIGGER tg_aud_adecuaciones AFTER INSERT OR DELETE OR UPDATE ON inmo.adec
 
 
 --
--- TOC entry 5286 (class 2620 OID 17277)
+-- TOC entry 5305 (class 2620 OID 17277)
 -- Name: contratos_administracion tg_aud_administracion; Type: TRIGGER; Schema: inmo; Owner: -
 --
 
@@ -1715,7 +1815,7 @@ CREATE TRIGGER tg_aud_administracion AFTER INSERT OR DELETE OR UPDATE ON inmo.co
 
 
 --
--- TOC entry 5283 (class 2620 OID 17276)
+-- TOC entry 5302 (class 2620 OID 17276)
 -- Name: contratos_arriendo tg_aud_arriendo; Type: TRIGGER; Schema: inmo; Owner: -
 --
 
@@ -1723,7 +1823,7 @@ CREATE TRIGGER tg_aud_arriendo AFTER INSERT OR DELETE OR UPDATE ON inmo.contrato
 
 
 --
--- TOC entry 5293 (class 2620 OID 17284)
+-- TOC entry 5312 (class 2620 OID 17284)
 -- Name: cierres_mes tg_aud_cierres; Type: TRIGGER; Schema: inmo; Owner: -
 --
 
@@ -1731,7 +1831,7 @@ CREATE TRIGGER tg_aud_cierres AFTER INSERT OR DELETE OR UPDATE ON inmo.cierres_m
 
 
 --
--- TOC entry 5300 (class 2620 OID 17283)
+-- TOC entry 5320 (class 2620 OID 17283)
 -- Name: documentos tg_aud_documentos; Type: TRIGGER; Schema: inmo; Owner: -
 --
 
@@ -1739,7 +1839,7 @@ CREATE TRIGGER tg_aud_documentos AFTER INSERT OR DELETE OR UPDATE ON inmo.docume
 
 
 --
--- TOC entry 5301 (class 2620 OID 17281)
+-- TOC entry 5321 (class 2620 OID 17281)
 -- Name: facturas_admin tg_aud_facturas; Type: TRIGGER; Schema: inmo; Owner: -
 --
 
@@ -1747,7 +1847,7 @@ CREATE TRIGGER tg_aud_facturas AFTER INSERT OR DELETE OR UPDATE ON inmo.facturas
 
 
 --
--- TOC entry 5290 (class 2620 OID 17280)
+-- TOC entry 5309 (class 2620 OID 17280)
 -- Name: informes_mensuales tg_aud_informes; Type: TRIGGER; Schema: inmo; Owner: -
 --
 
@@ -1755,7 +1855,7 @@ CREATE TRIGGER tg_aud_informes AFTER INSERT OR DELETE OR UPDATE ON inmo.informes
 
 
 --
--- TOC entry 5282 (class 2620 OID 17278)
+-- TOC entry 5301 (class 2620 OID 17278)
 -- Name: inventario_bienes tg_aud_inventario; Type: TRIGGER; Schema: inmo; Owner: -
 --
 
@@ -1763,7 +1863,7 @@ CREATE TRIGGER tg_aud_inventario AFTER INSERT OR DELETE OR UPDATE ON inmo.invent
 
 
 --
--- TOC entry 5291 (class 2620 OID 17279)
+-- TOC entry 5310 (class 2620 OID 17279)
 -- Name: movimientos tg_aud_movimientos; Type: TRIGGER; Schema: inmo; Owner: -
 --
 
@@ -1771,7 +1871,7 @@ CREATE TRIGGER tg_aud_movimientos AFTER INSERT OR DELETE OR UPDATE ON inmo.movim
 
 
 --
--- TOC entry 5279 (class 2620 OID 17275)
+-- TOC entry 5298 (class 2620 OID 17275)
 -- Name: propiedades tg_aud_propiedades; Type: TRIGGER; Schema: inmo; Owner: -
 --
 
@@ -1779,7 +1879,15 @@ CREATE TRIGGER tg_aud_propiedades AFTER INSERT OR DELETE OR UPDATE ON inmo.propi
 
 
 --
--- TOC entry 5296 (class 2620 OID 17167)
+-- TOC entry 5313 (class 2620 OID 17328)
+-- Name: recibos tg_aud_recibos; Type: TRIGGER; Schema: inmo; Owner: -
+--
+
+CREATE TRIGGER tg_aud_recibos AFTER INSERT OR DELETE OR UPDATE ON inmo.recibos FOR EACH ROW EXECUTE FUNCTION inmo.fn_auditar('id_recibo');
+
+
+--
+-- TOC entry 5316 (class 2620 OID 17167)
 -- Name: bitacora_auditoria tg_bitacora_inmutable; Type: TRIGGER; Schema: inmo; Owner: -
 --
 
@@ -1787,7 +1895,7 @@ CREATE TRIGGER tg_bitacora_inmutable BEFORE DELETE OR UPDATE ON inmo.bitacora_au
 
 
 --
--- TOC entry 5297 (class 2620 OID 17169)
+-- TOC entry 5317 (class 2620 OID 17169)
 -- Name: bitacora_auditoria tg_bitacora_truncate; Type: TRIGGER; Schema: inmo; Owner: -
 --
 
@@ -1795,7 +1903,7 @@ CREATE TRIGGER tg_bitacora_truncate BEFORE TRUNCATE ON inmo.bitacora_auditoria F
 
 
 --
--- TOC entry 5295 (class 2620 OID 17101)
+-- TOC entry 5315 (class 2620 OID 17101)
 -- Name: contrato_admin_propiedad tg_contrato_admin_propiedad; Type: TRIGGER; Schema: inmo; Owner: -
 --
 
@@ -1803,7 +1911,7 @@ CREATE TRIGGER tg_contrato_admin_propiedad BEFORE INSERT OR UPDATE ON inmo.contr
 
 
 --
--- TOC entry 5287 (class 2620 OID 17065)
+-- TOC entry 5306 (class 2620 OID 17065)
 -- Name: contratos_administracion tg_estado_adm; Type: TRIGGER; Schema: inmo; Owner: -
 --
 
@@ -1811,7 +1919,7 @@ CREATE TRIGGER tg_estado_adm BEFORE INSERT OR UPDATE ON inmo.contratos_administr
 
 
 --
--- TOC entry 5284 (class 2620 OID 17064)
+-- TOC entry 5303 (class 2620 OID 17064)
 -- Name: contratos_arriendo tg_estado_arriendo; Type: TRIGGER; Schema: inmo; Owner: -
 --
 
@@ -1819,7 +1927,7 @@ CREATE TRIGGER tg_estado_arriendo BEFORE INSERT OR UPDATE ON inmo.contratos_arri
 
 
 --
--- TOC entry 5298 (class 2620 OID 17168)
+-- TOC entry 5318 (class 2620 OID 17168)
 -- Name: historial_cierre_periodo tg_historial_inmutable; Type: TRIGGER; Schema: inmo; Owner: -
 --
 
@@ -1827,7 +1935,7 @@ CREATE TRIGGER tg_historial_inmutable BEFORE DELETE OR UPDATE ON inmo.historial_
 
 
 --
--- TOC entry 5299 (class 2620 OID 17170)
+-- TOC entry 5319 (class 2620 OID 17170)
 -- Name: historial_cierre_periodo tg_historial_truncate; Type: TRIGGER; Schema: inmo; Owner: -
 --
 
@@ -1835,7 +1943,7 @@ CREATE TRIGGER tg_historial_truncate BEFORE TRUNCATE ON inmo.historial_cierre_pe
 
 
 --
--- TOC entry 5292 (class 2620 OID 16838)
+-- TOC entry 5311 (class 2620 OID 16838)
 -- Name: movimientos tg_mes_cerrado; Type: TRIGGER; Schema: inmo; Owner: -
 --
 
@@ -1843,7 +1951,7 @@ CREATE TRIGGER tg_mes_cerrado BEFORE INSERT OR DELETE OR UPDATE ON inmo.movimien
 
 
 --
--- TOC entry 5288 (class 2620 OID 16836)
+-- TOC entry 5307 (class 2620 OID 16836)
 -- Name: contratos_administracion tg_modalidad_adm; Type: TRIGGER; Schema: inmo; Owner: -
 --
 
@@ -1851,7 +1959,7 @@ CREATE TRIGGER tg_modalidad_adm BEFORE INSERT OR UPDATE ON inmo.contratos_admini
 
 
 --
--- TOC entry 5285 (class 2620 OID 16835)
+-- TOC entry 5304 (class 2620 OID 16835)
 -- Name: contratos_arriendo tg_modalidad_arriendo; Type: TRIGGER; Schema: inmo; Owner: -
 --
 
@@ -1859,7 +1967,7 @@ CREATE TRIGGER tg_modalidad_arriendo BEFORE INSERT OR UPDATE ON inmo.contratos_a
 
 
 --
--- TOC entry 5280 (class 2620 OID 17056)
+-- TOC entry 5299 (class 2620 OID 17056)
 -- Name: propiedades tg_modalidad_inmutable; Type: TRIGGER; Schema: inmo; Owner: -
 --
 
@@ -1867,15 +1975,7 @@ CREATE TRIGGER tg_modalidad_inmutable BEFORE UPDATE OF modalidad ON inmo.propied
 
 
 --
--- TOC entry 5294 (class 2620 OID 17021)
--- Name: usuario_modulo tg_modulo_asistente; Type: TRIGGER; Schema: inmo; Owner: -
---
-
-CREATE TRIGGER tg_modulo_asistente BEFORE INSERT OR UPDATE ON inmo.usuario_modulo FOR EACH ROW EXECUTE FUNCTION inmo.fn_valida_modulo_asistente();
-
-
---
--- TOC entry 5281 (class 2620 OID 16833)
+-- TOC entry 5300 (class 2620 OID 16833)
 -- Name: propiedades tg_roles_propiedad; Type: TRIGGER; Schema: inmo; Owner: -
 --
 
@@ -1883,7 +1983,7 @@ CREATE TRIGGER tg_roles_propiedad BEFORE INSERT OR UPDATE ON inmo.propiedades FO
 
 
 --
--- TOC entry 5289 (class 2620 OID 17103)
+-- TOC entry 5308 (class 2620 OID 17103)
 -- Name: contratos_administracion tg_sync_contrato_admin; Type: TRIGGER; Schema: inmo; Owner: -
 --
 
@@ -1891,7 +1991,15 @@ CREATE TRIGGER tg_sync_contrato_admin AFTER INSERT ON inmo.contratos_administrac
 
 
 --
--- TOC entry 5277 (class 2606 OID 17254)
+-- TOC entry 5314 (class 2620 OID 17327)
+-- Name: recibos tg_valida_recibo; Type: TRIGGER; Schema: inmo; Owner: -
+--
+
+CREATE TRIGGER tg_valida_recibo BEFORE INSERT OR UPDATE ON inmo.recibos FOR EACH ROW EXECUTE FUNCTION inmo.fn_valida_recibo();
+
+
+--
+-- TOC entry 5295 (class 2606 OID 17254)
 -- Name: adecuaciones adecuaciones_id_propiedad_fkey; Type: FK CONSTRAINT; Schema: inmo; Owner: -
 --
 
@@ -1900,7 +2008,7 @@ ALTER TABLE ONLY inmo.adecuaciones
 
 
 --
--- TOC entry 5278 (class 2606 OID 17259)
+-- TOC entry 5296 (class 2606 OID 17259)
 -- Name: adecuaciones adecuaciones_registrado_por_fkey; Type: FK CONSTRAINT; Schema: inmo; Owner: -
 --
 
@@ -1909,7 +2017,7 @@ ALTER TABLE ONLY inmo.adecuaciones
 
 
 --
--- TOC entry 5248 (class 2606 OID 16647)
+-- TOC entry 5268 (class 2606 OID 16647)
 -- Name: arrendatarios arrendatarios_registrado_por_fkey; Type: FK CONSTRAINT; Schema: inmo; Owner: -
 --
 
@@ -1918,7 +2026,16 @@ ALTER TABLE ONLY inmo.arrendatarios
 
 
 --
--- TOC entry 5259 (class 2606 OID 16827)
+-- TOC entry 5297 (class 2606 OID 17384)
+-- Name: avisos_vencimiento avisos_vencimiento_id_propiedad_fkey; Type: FK CONSTRAINT; Schema: inmo; Owner: -
+--
+
+ALTER TABLE ONLY inmo.avisos_vencimiento
+    ADD CONSTRAINT avisos_vencimiento_id_propiedad_fkey FOREIGN KEY (id_propiedad) REFERENCES inmo.propiedades(id_propiedad);
+
+
+--
+-- TOC entry 5279 (class 2606 OID 16827)
 -- Name: cierres_mes cierres_mes_cerrado_por_fkey; Type: FK CONSTRAINT; Schema: inmo; Owner: -
 --
 
@@ -1927,7 +2044,7 @@ ALTER TABLE ONLY inmo.cierres_mes
 
 
 --
--- TOC entry 5260 (class 2606 OID 17117)
+-- TOC entry 5280 (class 2606 OID 17117)
 -- Name: cierres_mes cierres_mes_id_propietario_fkey; Type: FK CONSTRAINT; Schema: inmo; Owner: -
 --
 
@@ -1936,7 +2053,7 @@ ALTER TABLE ONLY inmo.cierres_mes
 
 
 --
--- TOC entry 5268 (class 2606 OID 17090)
+-- TOC entry 5286 (class 2606 OID 17090)
 -- Name: contrato_admin_propiedad contrato_admin_propiedad_id_contrato_adm_fkey; Type: FK CONSTRAINT; Schema: inmo; Owner: -
 --
 
@@ -1945,7 +2062,7 @@ ALTER TABLE ONLY inmo.contrato_admin_propiedad
 
 
 --
--- TOC entry 5269 (class 2606 OID 17095)
+-- TOC entry 5287 (class 2606 OID 17095)
 -- Name: contrato_admin_propiedad contrato_admin_propiedad_id_propiedad_fkey; Type: FK CONSTRAINT; Schema: inmo; Owner: -
 --
 
@@ -1954,7 +2071,7 @@ ALTER TABLE ONLY inmo.contrato_admin_propiedad
 
 
 --
--- TOC entry 5251 (class 2606 OID 16744)
+-- TOC entry 5271 (class 2606 OID 16744)
 -- Name: contratos_administracion contratos_administracion_id_admin_externo_fkey; Type: FK CONSTRAINT; Schema: inmo; Owner: -
 --
 
@@ -1963,7 +2080,7 @@ ALTER TABLE ONLY inmo.contratos_administracion
 
 
 --
--- TOC entry 5252 (class 2606 OID 16739)
+-- TOC entry 5272 (class 2606 OID 16739)
 -- Name: contratos_administracion contratos_administracion_id_propiedad_fkey; Type: FK CONSTRAINT; Schema: inmo; Owner: -
 --
 
@@ -1972,7 +2089,7 @@ ALTER TABLE ONLY inmo.contratos_administracion
 
 
 --
--- TOC entry 5249 (class 2606 OID 16688)
+-- TOC entry 5269 (class 2606 OID 16688)
 -- Name: contratos_arriendo contratos_arriendo_id_arrendatario_fkey; Type: FK CONSTRAINT; Schema: inmo; Owner: -
 --
 
@@ -1981,7 +2098,7 @@ ALTER TABLE ONLY inmo.contratos_arriendo
 
 
 --
--- TOC entry 5250 (class 2606 OID 16683)
+-- TOC entry 5270 (class 2606 OID 16683)
 -- Name: contratos_arriendo contratos_arriendo_id_propiedad_fkey; Type: FK CONSTRAINT; Schema: inmo; Owner: -
 --
 
@@ -1990,7 +2107,7 @@ ALTER TABLE ONLY inmo.contratos_arriendo
 
 
 --
--- TOC entry 5272 (class 2606 OID 17195)
+-- TOC entry 5290 (class 2606 OID 17195)
 -- Name: documentos documentos_id_propiedad_fkey; Type: FK CONSTRAINT; Schema: inmo; Owner: -
 --
 
@@ -1999,7 +2116,7 @@ ALTER TABLE ONLY inmo.documentos
 
 
 --
--- TOC entry 5273 (class 2606 OID 17200)
+-- TOC entry 5291 (class 2606 OID 17200)
 -- Name: documentos documentos_usuario_carga_fkey; Type: FK CONSTRAINT; Schema: inmo; Owner: -
 --
 
@@ -2008,7 +2125,7 @@ ALTER TABLE ONLY inmo.documentos
 
 
 --
--- TOC entry 5274 (class 2606 OID 17224)
+-- TOC entry 5292 (class 2606 OID 17224)
 -- Name: facturas_admin facturas_admin_id_contrato_adm_fkey; Type: FK CONSTRAINT; Schema: inmo; Owner: -
 --
 
@@ -2017,7 +2134,7 @@ ALTER TABLE ONLY inmo.facturas_admin
 
 
 --
--- TOC entry 5275 (class 2606 OID 17229)
+-- TOC entry 5293 (class 2606 OID 17229)
 -- Name: facturas_admin facturas_admin_id_documento_fkey; Type: FK CONSTRAINT; Schema: inmo; Owner: -
 --
 
@@ -2026,7 +2143,7 @@ ALTER TABLE ONLY inmo.facturas_admin
 
 
 --
--- TOC entry 5276 (class 2606 OID 17234)
+-- TOC entry 5294 (class 2606 OID 17234)
 -- Name: facturas_admin facturas_admin_registrado_por_fkey; Type: FK CONSTRAINT; Schema: inmo; Owner: -
 --
 
@@ -2035,7 +2152,7 @@ ALTER TABLE ONLY inmo.facturas_admin
 
 
 --
--- TOC entry 5270 (class 2606 OID 17156)
+-- TOC entry 5288 (class 2606 OID 17156)
 -- Name: historial_cierre_periodo historial_cierre_periodo_propietario_id_fkey; Type: FK CONSTRAINT; Schema: inmo; Owner: -
 --
 
@@ -2044,7 +2161,7 @@ ALTER TABLE ONLY inmo.historial_cierre_periodo
 
 
 --
--- TOC entry 5271 (class 2606 OID 17161)
+-- TOC entry 5289 (class 2606 OID 17161)
 -- Name: historial_cierre_periodo historial_cierre_periodo_usuario_id_fkey; Type: FK CONSTRAINT; Schema: inmo; Owner: -
 --
 
@@ -2053,7 +2170,7 @@ ALTER TABLE ONLY inmo.historial_cierre_periodo
 
 
 --
--- TOC entry 5253 (class 2606 OID 16779)
+-- TOC entry 5273 (class 2606 OID 16779)
 -- Name: informes_mensuales informes_mensuales_cargado_por_fkey; Type: FK CONSTRAINT; Schema: inmo; Owner: -
 --
 
@@ -2062,7 +2179,7 @@ ALTER TABLE ONLY inmo.informes_mensuales
 
 
 --
--- TOC entry 5254 (class 2606 OID 17110)
+-- TOC entry 5274 (class 2606 OID 17110)
 -- Name: informes_mensuales informes_mensuales_id_contrato_adm_fkey; Type: FK CONSTRAINT; Schema: inmo; Owner: -
 --
 
@@ -2071,7 +2188,7 @@ ALTER TABLE ONLY inmo.informes_mensuales
 
 
 --
--- TOC entry 5255 (class 2606 OID 16774)
+-- TOC entry 5275 (class 2606 OID 16774)
 -- Name: informes_mensuales informes_mensuales_id_propiedad_fkey; Type: FK CONSTRAINT; Schema: inmo; Owner: -
 --
 
@@ -2080,7 +2197,7 @@ ALTER TABLE ONLY inmo.informes_mensuales
 
 
 --
--- TOC entry 5247 (class 2606 OID 16627)
+-- TOC entry 5267 (class 2606 OID 16627)
 -- Name: inventario_bienes inventario_bienes_id_propiedad_fkey; Type: FK CONSTRAINT; Schema: inmo; Owner: -
 --
 
@@ -2089,7 +2206,7 @@ ALTER TABLE ONLY inmo.inventario_bienes
 
 
 --
--- TOC entry 5256 (class 2606 OID 16806)
+-- TOC entry 5276 (class 2606 OID 16806)
 -- Name: movimientos movimientos_id_informe_fkey; Type: FK CONSTRAINT; Schema: inmo; Owner: -
 --
 
@@ -2098,7 +2215,7 @@ ALTER TABLE ONLY inmo.movimientos
 
 
 --
--- TOC entry 5257 (class 2606 OID 16801)
+-- TOC entry 5277 (class 2606 OID 16801)
 -- Name: movimientos movimientos_id_propiedad_fkey; Type: FK CONSTRAINT; Schema: inmo; Owner: -
 --
 
@@ -2107,7 +2224,7 @@ ALTER TABLE ONLY inmo.movimientos
 
 
 --
--- TOC entry 5258 (class 2606 OID 16811)
+-- TOC entry 5278 (class 2606 OID 16811)
 -- Name: movimientos movimientos_registrado_por_fkey; Type: FK CONSTRAINT; Schema: inmo; Owner: -
 --
 
@@ -2116,7 +2233,7 @@ ALTER TABLE ONLY inmo.movimientos
 
 
 --
--- TOC entry 5267 (class 2606 OID 17076)
+-- TOC entry 5285 (class 2606 OID 17076)
 -- Name: parametros parametros_actualizado_por_fkey; Type: FK CONSTRAINT; Schema: inmo; Owner: -
 --
 
@@ -2125,16 +2242,16 @@ ALTER TABLE ONLY inmo.parametros
 
 
 --
--- TOC entry 5244 (class 2606 OID 16595)
+-- TOC entry 5264 (class 2606 OID 16595)
 -- Name: propiedades propiedades_id_contador_fkey; Type: FK CONSTRAINT; Schema: inmo; Owner: -
 --
 
 ALTER TABLE ONLY inmo.propiedades
-    ADD CONSTRAINT propiedades_id_contador_fkey FOREIGN KEY (id_asistente) REFERENCES inmo.usuarios(id_usuario);
+    ADD CONSTRAINT propiedades_id_contador_fkey FOREIGN KEY (id_contador) REFERENCES inmo.usuarios(id_usuario);
 
 
 --
--- TOC entry 5245 (class 2606 OID 16590)
+-- TOC entry 5265 (class 2606 OID 16590)
 -- Name: propiedades propiedades_id_propietario_fkey; Type: FK CONSTRAINT; Schema: inmo; Owner: -
 --
 
@@ -2143,7 +2260,7 @@ ALTER TABLE ONLY inmo.propiedades
 
 
 --
--- TOC entry 5246 (class 2606 OID 16600)
+-- TOC entry 5266 (class 2606 OID 16600)
 -- Name: propiedades propiedades_registrado_por_fkey; Type: FK CONSTRAINT; Schema: inmo; Owner: -
 --
 
@@ -2152,7 +2269,7 @@ ALTER TABLE ONLY inmo.propiedades
 
 
 --
--- TOC entry 5261 (class 2606 OID 16925)
+-- TOC entry 5281 (class 2606 OID 16925)
 -- Name: recibos recibos_emitido_por_fkey; Type: FK CONSTRAINT; Schema: inmo; Owner: -
 --
 
@@ -2161,7 +2278,7 @@ ALTER TABLE ONLY inmo.recibos
 
 
 --
--- TOC entry 5262 (class 2606 OID 16915)
+-- TOC entry 5282 (class 2606 OID 16915)
 -- Name: recibos recibos_id_arrendatario_fkey; Type: FK CONSTRAINT; Schema: inmo; Owner: -
 --
 
@@ -2170,7 +2287,7 @@ ALTER TABLE ONLY inmo.recibos
 
 
 --
--- TOC entry 5263 (class 2606 OID 16910)
+-- TOC entry 5283 (class 2606 OID 16910)
 -- Name: recibos recibos_id_contrato_fkey; Type: FK CONSTRAINT; Schema: inmo; Owner: -
 --
 
@@ -2179,7 +2296,7 @@ ALTER TABLE ONLY inmo.recibos
 
 
 --
--- TOC entry 5264 (class 2606 OID 16920)
+-- TOC entry 5284 (class 2606 OID 16920)
 -- Name: recibos recibos_id_propiedad_fkey; Type: FK CONSTRAINT; Schema: inmo; Owner: -
 --
 
@@ -2188,25 +2305,7 @@ ALTER TABLE ONLY inmo.recibos
 
 
 --
--- TOC entry 5265 (class 2606 OID 17015)
--- Name: usuario_modulo usuario_modulo_asignado_por_fkey; Type: FK CONSTRAINT; Schema: inmo; Owner: -
---
-
-ALTER TABLE ONLY inmo.usuario_modulo
-    ADD CONSTRAINT usuario_modulo_asignado_por_fkey FOREIGN KEY (asignado_por) REFERENCES inmo.usuarios(id_usuario);
-
-
---
--- TOC entry 5266 (class 2606 OID 17010)
--- Name: usuario_modulo usuario_modulo_id_usuario_fkey; Type: FK CONSTRAINT; Schema: inmo; Owner: -
---
-
-ALTER TABLE ONLY inmo.usuario_modulo
-    ADD CONSTRAINT usuario_modulo_id_usuario_fkey FOREIGN KEY (id_usuario) REFERENCES inmo.usuarios(id_usuario) ON DELETE CASCADE;
-
-
---
--- TOC entry 5243 (class 2606 OID 16539)
+-- TOC entry 5263 (class 2606 OID 16539)
 -- Name: usuarios usuarios_creado_por_fkey; Type: FK CONSTRAINT; Schema: inmo; Owner: -
 --
 
@@ -2215,7 +2314,7 @@ ALTER TABLE ONLY inmo.usuarios
 
 
 --
--- TOC entry 5509 (class 3256 OID 17269)
+-- TOC entry 5524 (class 3256 OID 17269)
 -- Name: adecuaciones ade_select; Type: POLICY; Schema: inmo; Owner: -
 --
 
@@ -2223,7 +2322,7 @@ CREATE POLICY ade_select ON inmo.adecuaciones FOR SELECT USING (inmo.puede_ver_p
 
 
 --
--- TOC entry 5510 (class 3256 OID 17270)
+-- TOC entry 5525 (class 3256 OID 17270)
 -- Name: adecuaciones ade_write; Type: POLICY; Schema: inmo; Owner: -
 --
 
@@ -2231,15 +2330,15 @@ CREATE POLICY ade_write ON inmo.adecuaciones USING ((inmo.es_admin() OR inmo.es_
 
 
 --
--- TOC entry 5473 (class 0 OID 17240)
--- Dependencies: 271
+-- TOC entry 5492 (class 0 OID 17240)
+-- Dependencies: 272
 -- Name: adecuaciones; Type: ROW SECURITY; Schema: inmo; Owner: -
 --
 
 ALTER TABLE inmo.adecuaciones ENABLE ROW LEVEL SECURITY;
 
 --
--- TOC entry 5487 (class 3256 OID 16875)
+-- TOC entry 5507 (class 3256 OID 16875)
 -- Name: contratos_administracion adm_all; Type: POLICY; Schema: inmo; Owner: -
 --
 
@@ -2247,15 +2346,15 @@ CREATE POLICY adm_all ON inmo.contratos_administracion USING ((inmo.es_admin() O
 
 
 --
--- TOC entry 5460 (class 0 OID 16695)
--- Dependencies: 238
+-- TOC entry 5480 (class 0 OID 16695)
+-- Dependencies: 240
 -- Name: administradores_externos; Type: ROW SECURITY; Schema: inmo; Owner: -
 --
 
 ALTER TABLE inmo.administradores_externos ENABLE ROW LEVEL SECURITY;
 
 --
--- TOC entry 5484 (class 3256 OID 16871)
+-- TOC entry 5504 (class 3256 OID 16871)
 -- Name: contratos_arriendo arr_all; Type: POLICY; Schema: inmo; Owner: -
 --
 
@@ -2263,7 +2362,7 @@ CREATE POLICY arr_all ON inmo.contratos_arriendo USING ((inmo.es_admin() OR inmo
 
 
 --
--- TOC entry 5485 (class 3256 OID 16872)
+-- TOC entry 5505 (class 3256 OID 16872)
 -- Name: arrendatarios arrendatario_select; Type: POLICY; Schema: inmo; Owner: -
 --
 
@@ -2273,7 +2372,7 @@ CREATE POLICY arrendatario_select ON inmo.arrendatarios FOR SELECT USING ((inmo.
 
 
 --
--- TOC entry 5479 (class 3256 OID 16874)
+-- TOC entry 5499 (class 3256 OID 16874)
 -- Name: arrendatarios arrendatario_update; Type: POLICY; Schema: inmo; Owner: -
 --
 
@@ -2283,7 +2382,7 @@ CREATE POLICY arrendatario_update ON inmo.arrendatarios FOR UPDATE USING ((inmo.
 
 
 --
--- TOC entry 5486 (class 3256 OID 16873)
+-- TOC entry 5506 (class 3256 OID 16873)
 -- Name: arrendatarios arrendatario_write; Type: POLICY; Schema: inmo; Owner: -
 --
 
@@ -2291,15 +2390,39 @@ CREATE POLICY arrendatario_write ON inmo.arrendatarios FOR INSERT WITH CHECK (((
 
 
 --
--- TOC entry 5458 (class 0 OID 16634)
--- Dependencies: 234
+-- TOC entry 5478 (class 0 OID 16634)
+-- Dependencies: 236
 -- Name: arrendatarios; Type: ROW SECURITY; Schema: inmo; Owner: -
 --
 
 ALTER TABLE inmo.arrendatarios ENABLE ROW LEVEL SECURITY;
 
 --
--- TOC entry 5513 (class 3256 OID 17273)
+-- TOC entry 5533 (class 3256 OID 17389)
+-- Name: avisos_vencimiento avi_select; Type: POLICY; Schema: inmo; Owner: -
+--
+
+CREATE POLICY avi_select ON inmo.avisos_vencimiento FOR SELECT USING (inmo.puede_ver_propiedad(id_propiedad));
+
+
+--
+-- TOC entry 5534 (class 3256 OID 17390)
+-- Name: avisos_vencimiento avi_update; Type: POLICY; Schema: inmo; Owner: -
+--
+
+CREATE POLICY avi_update ON inmo.avisos_vencimiento FOR UPDATE USING (inmo.es_admin()) WITH CHECK (inmo.es_admin());
+
+
+--
+-- TOC entry 5493 (class 0 OID 17365)
+-- Dependencies: 279
+-- Name: avisos_vencimiento; Type: ROW SECURITY; Schema: inmo; Owner: -
+--
+
+ALTER TABLE inmo.avisos_vencimiento ENABLE ROW LEVEL SECURITY;
+
+--
+-- TOC entry 5527 (class 3256 OID 17273)
 -- Name: bitacora_auditoria bit_select; Type: POLICY; Schema: inmo; Owner: -
 --
 
@@ -2307,15 +2430,15 @@ CREATE POLICY bit_select ON inmo.bitacora_auditoria FOR SELECT USING (inmo.es_ad
 
 
 --
--- TOC entry 5469 (class 0 OID 17128)
--- Dependencies: 263
+-- TOC entry 5488 (class 0 OID 17128)
+-- Dependencies: 264
 -- Name: bitacora_auditoria; Type: ROW SECURITY; Schema: inmo; Owner: -
 --
 
 ALTER TABLE inmo.bitacora_auditoria ENABLE ROW LEVEL SECURITY;
 
 --
--- TOC entry 5500 (class 3256 OID 17105)
+-- TOC entry 5514 (class 3256 OID 17105)
 -- Name: contrato_admin_propiedad cap_select; Type: POLICY; Schema: inmo; Owner: -
 --
 
@@ -2323,7 +2446,7 @@ CREATE POLICY cap_select ON inmo.contrato_admin_propiedad FOR SELECT USING (inmo
 
 
 --
--- TOC entry 5501 (class 3256 OID 17106)
+-- TOC entry 5515 (class 3256 OID 17106)
 -- Name: contrato_admin_propiedad cap_write; Type: POLICY; Schema: inmo; Owner: -
 --
 
@@ -2331,7 +2454,7 @@ CREATE POLICY cap_write ON inmo.contrato_admin_propiedad USING ((inmo.es_admin()
 
 
 --
--- TOC entry 5503 (class 3256 OID 17125)
+-- TOC entry 5517 (class 3256 OID 17125)
 -- Name: cierres_mes cierre_insert; Type: POLICY; Schema: inmo; Owner: -
 --
 
@@ -2339,49 +2462,49 @@ CREATE POLICY cierre_insert ON inmo.cierres_mes FOR INSERT WITH CHECK (((cerrado
 
 
 --
--- TOC entry 5504 (class 3256 OID 17126)
+-- TOC entry 5518 (class 3256 OID 17126)
 -- Name: cierres_mes cierre_select; Type: POLICY; Schema: inmo; Owner: -
 --
 
-CREATE POLICY cierre_select ON inmo.cierres_mes FOR SELECT USING ((inmo.es_admin() OR (id_propietario = inmo.app_usuario()) OR ((inmo.app_rol() = 'ASISTENTE'::inmo.rol_usuario) AND (EXISTS ( SELECT 1
+CREATE POLICY cierre_select ON inmo.cierres_mes FOR SELECT USING ((inmo.es_admin() OR (id_propietario = inmo.app_usuario()) OR ((inmo.app_rol() = 'CONTADOR'::inmo.rol_usuario) AND (EXISTS ( SELECT 1
    FROM inmo.propiedades p
-  WHERE ((p.id_propietario = cierres_mes.id_propietario) AND (p.id_asistente = inmo.app_usuario())))))));
+  WHERE ((p.id_propietario = cierres_mes.id_propietario) AND (p.id_contador = inmo.app_usuario())))))));
 
 
 --
--- TOC entry 5464 (class 0 OID 16817)
--- Dependencies: 245
+-- TOC entry 5484 (class 0 OID 16817)
+-- Dependencies: 247
 -- Name: cierres_mes; Type: ROW SECURITY; Schema: inmo; Owner: -
 --
 
 ALTER TABLE inmo.cierres_mes ENABLE ROW LEVEL SECURITY;
 
 --
--- TOC entry 5468 (class 0 OID 17083)
--- Dependencies: 261
+-- TOC entry 5487 (class 0 OID 17083)
+-- Dependencies: 262
 -- Name: contrato_admin_propiedad; Type: ROW SECURITY; Schema: inmo; Owner: -
 --
 
 ALTER TABLE inmo.contrato_admin_propiedad ENABLE ROW LEVEL SECURITY;
 
 --
--- TOC entry 5461 (class 0 OID 16711)
--- Dependencies: 240
+-- TOC entry 5481 (class 0 OID 16711)
+-- Dependencies: 242
 -- Name: contratos_administracion; Type: ROW SECURITY; Schema: inmo; Owner: -
 --
 
 ALTER TABLE inmo.contratos_administracion ENABLE ROW LEVEL SECURITY;
 
 --
--- TOC entry 5459 (class 0 OID 16653)
--- Dependencies: 236
+-- TOC entry 5479 (class 0 OID 16653)
+-- Dependencies: 238
 -- Name: contratos_arriendo; Type: ROW SECURITY; Schema: inmo; Owner: -
 --
 
 ALTER TABLE inmo.contratos_arriendo ENABLE ROW LEVEL SECURITY;
 
 --
--- TOC entry 5506 (class 3256 OID 17266)
+-- TOC entry 5520 (class 3256 OID 17266)
 -- Name: documentos doc_insert; Type: POLICY; Schema: inmo; Owner: -
 --
 
@@ -2389,7 +2512,7 @@ CREATE POLICY doc_insert ON inmo.documentos FOR INSERT WITH CHECK (((inmo.es_adm
 
 
 --
--- TOC entry 5505 (class 3256 OID 17265)
+-- TOC entry 5519 (class 3256 OID 17265)
 -- Name: documentos doc_select; Type: POLICY; Schema: inmo; Owner: -
 --
 
@@ -2397,15 +2520,15 @@ CREATE POLICY doc_select ON inmo.documentos FOR SELECT USING (inmo.puede_ver_pro
 
 
 --
--- TOC entry 5471 (class 0 OID 17173)
--- Dependencies: 267
+-- TOC entry 5490 (class 0 OID 17173)
+-- Dependencies: 268
 -- Name: documentos; Type: ROW SECURITY; Schema: inmo; Owner: -
 --
 
 ALTER TABLE inmo.documentos ENABLE ROW LEVEL SECURITY;
 
 --
--- TOC entry 5488 (class 3256 OID 16876)
+-- TOC entry 5508 (class 3256 OID 16876)
 -- Name: administradores_externos ext_select; Type: POLICY; Schema: inmo; Owner: -
 --
 
@@ -2413,7 +2536,7 @@ CREATE POLICY ext_select ON inmo.administradores_externos FOR SELECT USING ((inm
 
 
 --
--- TOC entry 5489 (class 3256 OID 16877)
+-- TOC entry 5509 (class 3256 OID 16877)
 -- Name: administradores_externos ext_write; Type: POLICY; Schema: inmo; Owner: -
 --
 
@@ -2421,7 +2544,7 @@ CREATE POLICY ext_write ON inmo.administradores_externos USING (inmo.es_admin())
 
 
 --
--- TOC entry 5507 (class 3256 OID 17267)
+-- TOC entry 5521 (class 3256 OID 17267)
 -- Name: facturas_admin fac_select; Type: POLICY; Schema: inmo; Owner: -
 --
 
@@ -2429,7 +2552,7 @@ CREATE POLICY fac_select ON inmo.facturas_admin FOR SELECT USING ((inmo.es_admin
 
 
 --
--- TOC entry 5508 (class 3256 OID 17268)
+-- TOC entry 5523 (class 3256 OID 17268)
 -- Name: facturas_admin fac_write; Type: POLICY; Schema: inmo; Owner: -
 --
 
@@ -2437,15 +2560,15 @@ CREATE POLICY fac_write ON inmo.facturas_admin USING ((inmo.es_admin() OR inmo.e
 
 
 --
--- TOC entry 5472 (class 0 OID 17206)
--- Dependencies: 269
+-- TOC entry 5491 (class 0 OID 17206)
+-- Dependencies: 270
 -- Name: facturas_admin; Type: ROW SECURITY; Schema: inmo; Owner: -
 --
 
 ALTER TABLE inmo.facturas_admin ENABLE ROW LEVEL SECURITY;
 
 --
--- TOC entry 5514 (class 3256 OID 17274)
+-- TOC entry 5528 (class 3256 OID 17274)
 -- Name: historial_cierre_periodo his_select; Type: POLICY; Schema: inmo; Owner: -
 --
 
@@ -2453,15 +2576,15 @@ CREATE POLICY his_select ON inmo.historial_cierre_periodo FOR SELECT USING ((inm
 
 
 --
--- TOC entry 5470 (class 0 OID 17143)
--- Dependencies: 265
+-- TOC entry 5489 (class 0 OID 17143)
+-- Dependencies: 266
 -- Name: historial_cierre_periodo; Type: ROW SECURITY; Schema: inmo; Owner: -
 --
 
 ALTER TABLE inmo.historial_cierre_periodo ENABLE ROW LEVEL SECURITY;
 
 --
--- TOC entry 5502 (class 3256 OID 17116)
+-- TOC entry 5516 (class 3256 OID 17116)
 -- Name: informes_mensuales inf_insert; Type: POLICY; Schema: inmo; Owner: -
 --
 
@@ -2469,7 +2592,7 @@ CREATE POLICY inf_insert ON inmo.informes_mensuales FOR INSERT WITH CHECK (((inm
 
 
 --
--- TOC entry 5490 (class 3256 OID 16878)
+-- TOC entry 5510 (class 3256 OID 16878)
 -- Name: informes_mensuales inf_select; Type: POLICY; Schema: inmo; Owner: -
 --
 
@@ -2477,15 +2600,15 @@ CREATE POLICY inf_select ON inmo.informes_mensuales FOR SELECT USING (inmo.puede
 
 
 --
--- TOC entry 5462 (class 0 OID 16751)
--- Dependencies: 242
+-- TOC entry 5482 (class 0 OID 16751)
+-- Dependencies: 244
 -- Name: informes_mensuales; Type: ROW SECURITY; Schema: inmo; Owner: -
 --
 
 ALTER TABLE inmo.informes_mensuales ENABLE ROW LEVEL SECURITY;
 
 --
--- TOC entry 5482 (class 3256 OID 16869)
+-- TOC entry 5502 (class 3256 OID 16869)
 -- Name: inventario_bienes inv_select; Type: POLICY; Schema: inmo; Owner: -
 --
 
@@ -2493,7 +2616,7 @@ CREATE POLICY inv_select ON inmo.inventario_bienes FOR SELECT USING (inmo.puede_
 
 
 --
--- TOC entry 5483 (class 3256 OID 16870)
+-- TOC entry 5503 (class 3256 OID 16870)
 -- Name: inventario_bienes inv_write; Type: POLICY; Schema: inmo; Owner: -
 --
 
@@ -2501,31 +2624,31 @@ CREATE POLICY inv_write ON inmo.inventario_bienes USING ((inmo.es_admin() OR inm
 
 
 --
--- TOC entry 5457 (class 0 OID 16608)
--- Dependencies: 232
+-- TOC entry 5477 (class 0 OID 16608)
+-- Dependencies: 234
 -- Name: inventario_bienes; Type: ROW SECURITY; Schema: inmo; Owner: -
 --
 
 ALTER TABLE inmo.inventario_bienes ENABLE ROW LEVEL SECURITY;
 
 --
--- TOC entry 5495 (class 3256 OID 17026)
+-- TOC entry 5531 (class 3256 OID 17324)
 -- Name: movimientos mov_delete; Type: POLICY; Schema: inmo; Owner: -
 --
 
-CREATE POLICY mov_delete ON inmo.movimientos FOR DELETE USING ((inmo.es_admin() OR inmo.es_asistente_de(id_propiedad, 'MOVIMIENTOS'::inmo.modulo_sistema)));
+CREATE POLICY mov_delete ON inmo.movimientos FOR DELETE USING ((inmo.es_admin() OR inmo.es_contador_de(id_propiedad)));
 
 
 --
--- TOC entry 5493 (class 3256 OID 17024)
+-- TOC entry 5522 (class 3256 OID 17322)
 -- Name: movimientos mov_insert; Type: POLICY; Schema: inmo; Owner: -
 --
 
-CREATE POLICY mov_insert ON inmo.movimientos FOR INSERT WITH CHECK (((inmo.es_admin() OR inmo.es_asistente_de(id_propiedad, 'MOVIMIENTOS'::inmo.modulo_sistema)) AND (registrado_por = inmo.app_usuario())));
+CREATE POLICY mov_insert ON inmo.movimientos FOR INSERT WITH CHECK (((inmo.es_admin() OR inmo.es_contador_de(id_propiedad)) AND (registrado_por = inmo.app_usuario())));
 
 
 --
--- TOC entry 5491 (class 3256 OID 16880)
+-- TOC entry 5511 (class 3256 OID 16880)
 -- Name: movimientos mov_select; Type: POLICY; Schema: inmo; Owner: -
 --
 
@@ -2533,23 +2656,23 @@ CREATE POLICY mov_select ON inmo.movimientos FOR SELECT USING (inmo.puede_ver_pr
 
 
 --
--- TOC entry 5494 (class 3256 OID 17025)
+-- TOC entry 5530 (class 3256 OID 17323)
 -- Name: movimientos mov_update; Type: POLICY; Schema: inmo; Owner: -
 --
 
-CREATE POLICY mov_update ON inmo.movimientos FOR UPDATE USING ((inmo.es_admin() OR inmo.es_asistente_de(id_propiedad, 'MOVIMIENTOS'::inmo.modulo_sistema))) WITH CHECK ((inmo.es_admin() OR inmo.es_asistente_de(id_propiedad, 'MOVIMIENTOS'::inmo.modulo_sistema)));
+CREATE POLICY mov_update ON inmo.movimientos FOR UPDATE USING ((inmo.es_admin() OR inmo.es_contador_de(id_propiedad))) WITH CHECK ((inmo.es_admin() OR inmo.es_contador_de(id_propiedad)));
 
 
 --
--- TOC entry 5463 (class 0 OID 16785)
--- Dependencies: 244
+-- TOC entry 5483 (class 0 OID 16785)
+-- Dependencies: 246
 -- Name: movimientos; Type: ROW SECURITY; Schema: inmo; Owner: -
 --
 
 ALTER TABLE inmo.movimientos ENABLE ROW LEVEL SECURITY;
 
 --
--- TOC entry 5498 (class 3256 OID 17081)
+-- TOC entry 5512 (class 3256 OID 17081)
 -- Name: parametros par_select; Type: POLICY; Schema: inmo; Owner: -
 --
 
@@ -2557,7 +2680,7 @@ CREATE POLICY par_select ON inmo.parametros FOR SELECT USING ((inmo.app_usuario(
 
 
 --
--- TOC entry 5499 (class 3256 OID 17082)
+-- TOC entry 5513 (class 3256 OID 17082)
 -- Name: parametros par_write; Type: POLICY; Schema: inmo; Owner: -
 --
 
@@ -2565,15 +2688,15 @@ CREATE POLICY par_write ON inmo.parametros FOR UPDATE USING (inmo.es_admin()) WI
 
 
 --
--- TOC entry 5467 (class 0 OID 17067)
--- Dependencies: 260
+-- TOC entry 5486 (class 0 OID 17067)
+-- Dependencies: 261
 -- Name: parametros; Type: ROW SECURITY; Schema: inmo; Owner: -
 --
 
 ALTER TABLE inmo.parametros ENABLE ROW LEVEL SECURITY;
 
 --
--- TOC entry 5481 (class 3256 OID 16868)
+-- TOC entry 5501 (class 3256 OID 16868)
 -- Name: propiedades prop_delete; Type: POLICY; Schema: inmo; Owner: -
 --
 
@@ -2581,7 +2704,7 @@ CREATE POLICY prop_delete ON inmo.propiedades FOR DELETE USING (inmo.es_admin())
 
 
 --
--- TOC entry 5478 (class 3256 OID 16866)
+-- TOC entry 5498 (class 3256 OID 16866)
 -- Name: propiedades prop_insert; Type: POLICY; Schema: inmo; Owner: -
 --
 
@@ -2589,15 +2712,15 @@ CREATE POLICY prop_insert ON inmo.propiedades FOR INSERT WITH CHECK ((inmo.es_ad
 
 
 --
--- TOC entry 5477 (class 3256 OID 16865)
+-- TOC entry 5497 (class 3256 OID 16865)
 -- Name: propiedades prop_select; Type: POLICY; Schema: inmo; Owner: -
 --
 
-CREATE POLICY prop_select ON inmo.propiedades FOR SELECT USING ((inmo.es_admin() OR ((inmo.app_rol() = 'PROPIETARIO'::inmo.rol_usuario) AND (id_propietario = inmo.app_usuario())) OR ((inmo.app_rol() = 'ASISTENTE'::inmo.rol_usuario) AND (id_asistente = inmo.app_usuario()))));
+CREATE POLICY prop_select ON inmo.propiedades FOR SELECT USING ((inmo.es_admin() OR ((inmo.app_rol() = 'PROPIETARIO'::inmo.rol_usuario) AND (id_propietario = inmo.app_usuario())) OR ((inmo.app_rol() = 'CONTADOR'::inmo.rol_usuario) AND (id_contador = inmo.app_usuario()))));
 
 
 --
--- TOC entry 5480 (class 3256 OID 16867)
+-- TOC entry 5500 (class 3256 OID 16867)
 -- Name: propiedades prop_update; Type: POLICY; Schema: inmo; Owner: -
 --
 
@@ -2605,15 +2728,15 @@ CREATE POLICY prop_update ON inmo.propiedades FOR UPDATE USING ((inmo.es_admin()
 
 
 --
--- TOC entry 5456 (class 0 OID 16546)
--- Dependencies: 230
+-- TOC entry 5476 (class 0 OID 16546)
+-- Dependencies: 232
 -- Name: propiedades; Type: ROW SECURITY; Schema: inmo; Owner: -
 --
 
 ALTER TABLE inmo.propiedades ENABLE ROW LEVEL SECURITY;
 
 --
--- TOC entry 5511 (class 3256 OID 17271)
+-- TOC entry 5526 (class 3256 OID 17271)
 -- Name: recibos rec_select; Type: POLICY; Schema: inmo; Owner: -
 --
 
@@ -2621,39 +2744,23 @@ CREATE POLICY rec_select ON inmo.recibos FOR SELECT USING (inmo.puede_ver_propie
 
 
 --
--- TOC entry 5512 (class 3256 OID 17272)
+-- TOC entry 5532 (class 3256 OID 17325)
 -- Name: recibos rec_write; Type: POLICY; Schema: inmo; Owner: -
 --
 
-CREATE POLICY rec_write ON inmo.recibos USING ((inmo.es_admin() OR inmo.es_dueno(id_propiedad))) WITH CHECK ((inmo.es_admin() OR inmo.es_dueno(id_propiedad)));
+CREATE POLICY rec_write ON inmo.recibos USING ((inmo.es_admin() OR inmo.es_dueno(id_propiedad) OR inmo.es_contador_de(id_propiedad))) WITH CHECK ((inmo.es_admin() OR inmo.es_dueno(id_propiedad) OR inmo.es_contador_de(id_propiedad)));
 
 
 --
--- TOC entry 5465 (class 0 OID 16892)
--- Dependencies: 247
+-- TOC entry 5485 (class 0 OID 16892)
+-- Dependencies: 249
 -- Name: recibos; Type: ROW SECURITY; Schema: inmo; Owner: -
 --
 
 ALTER TABLE inmo.recibos ENABLE ROW LEVEL SECURITY;
 
 --
--- TOC entry 5496 (class 3256 OID 17027)
--- Name: usuario_modulo um_select; Type: POLICY; Schema: inmo; Owner: -
---
-
-CREATE POLICY um_select ON inmo.usuario_modulo FOR SELECT USING ((inmo.es_admin() OR (id_usuario = inmo.app_usuario())));
-
-
---
--- TOC entry 5497 (class 3256 OID 17028)
--- Name: usuario_modulo um_write; Type: POLICY; Schema: inmo; Owner: -
---
-
-CREATE POLICY um_write ON inmo.usuario_modulo USING (inmo.es_admin()) WITH CHECK (inmo.es_admin());
-
-
---
--- TOC entry 5475 (class 3256 OID 16863)
+-- TOC entry 5495 (class 3256 OID 16863)
 -- Name: usuarios usr_insert; Type: POLICY; Schema: inmo; Owner: -
 --
 
@@ -2661,25 +2768,25 @@ CREATE POLICY usr_insert ON inmo.usuarios FOR INSERT WITH CHECK (inmo.es_admin()
 
 
 --
--- TOC entry 5474 (class 3256 OID 16861)
+-- TOC entry 5494 (class 3256 OID 16861)
 -- Name: usuarios usr_select; Type: POLICY; Schema: inmo; Owner: -
 --
 
 CREATE POLICY usr_select ON inmo.usuarios FOR SELECT USING ((inmo.es_admin() OR (id_usuario = inmo.app_usuario()) OR (EXISTS ( SELECT 1
    FROM inmo.propiedades p
-  WHERE ((p.id_propietario = usuarios.id_usuario) OR (p.id_asistente = usuarios.id_usuario))))));
+  WHERE ((p.id_propietario = usuarios.id_usuario) OR (p.id_contador = usuarios.id_usuario))))));
 
 
 --
--- TOC entry 5492 (class 3256 OID 16862)
--- Name: usuarios usr_select_asistentes; Type: POLICY; Schema: inmo; Owner: -
+-- TOC entry 5529 (class 3256 OID 16862)
+-- Name: usuarios usr_select_contadores; Type: POLICY; Schema: inmo; Owner: -
 --
 
-CREATE POLICY usr_select_asistentes ON inmo.usuarios FOR SELECT USING (((inmo.app_rol() = 'PROPIETARIO'::inmo.rol_usuario) AND (rol = 'ASISTENTE'::inmo.rol_usuario)));
+CREATE POLICY usr_select_contadores ON inmo.usuarios FOR SELECT USING (((inmo.app_rol() = 'PROPIETARIO'::inmo.rol_usuario) AND (rol = 'CONTADOR'::inmo.rol_usuario)));
 
 
 --
--- TOC entry 5476 (class 3256 OID 16864)
+-- TOC entry 5496 (class 3256 OID 16864)
 -- Name: usuarios usr_update; Type: POLICY; Schema: inmo; Owner: -
 --
 
@@ -2687,23 +2794,15 @@ CREATE POLICY usr_update ON inmo.usuarios FOR UPDATE USING ((inmo.es_admin() OR 
 
 
 --
--- TOC entry 5466 (class 0 OID 17001)
--- Dependencies: 259
--- Name: usuario_modulo; Type: ROW SECURITY; Schema: inmo; Owner: -
---
-
-ALTER TABLE inmo.usuario_modulo ENABLE ROW LEVEL SECURITY;
-
---
--- TOC entry 5455 (class 0 OID 16514)
--- Dependencies: 227
+-- TOC entry 5475 (class 0 OID 16514)
+-- Dependencies: 229
 -- Name: usuarios; Type: ROW SECURITY; Schema: inmo; Owner: -
 --
 
 ALTER TABLE inmo.usuarios ENABLE ROW LEVEL SECURITY;
 
 --
--- TOC entry 5520 (class 0 OID 0)
+-- TOC entry 5540 (class 0 OID 0)
 -- Dependencies: 7
 -- Name: SCHEMA inmo; Type: ACL; Schema: -; Owner: -
 --
@@ -2712,8 +2811,8 @@ GRANT USAGE ON SCHEMA inmo TO app_inmobiliaria;
 
 
 --
--- TOC entry 5521 (class 0 OID 0)
--- Dependencies: 332
+-- TOC entry 5541 (class 0 OID 0)
+-- Dependencies: 333
 -- Name: FUNCTION app_rol(); Type: ACL; Schema: inmo; Owner: -
 --
 
@@ -2721,8 +2820,8 @@ GRANT ALL ON FUNCTION inmo.app_rol() TO app_inmobiliaria;
 
 
 --
--- TOC entry 5522 (class 0 OID 0)
--- Dependencies: 325
+-- TOC entry 5542 (class 0 OID 0)
+-- Dependencies: 326
 -- Name: FUNCTION app_usuario(); Type: ACL; Schema: inmo; Owner: -
 --
 
@@ -2730,8 +2829,8 @@ GRANT ALL ON FUNCTION inmo.app_usuario() TO app_inmobiliaria;
 
 
 --
--- TOC entry 5523 (class 0 OID 0)
--- Dependencies: 333
+-- TOC entry 5543 (class 0 OID 0)
+-- Dependencies: 334
 -- Name: FUNCTION es_admin(); Type: ACL; Schema: inmo; Owner: -
 --
 
@@ -2739,8 +2838,8 @@ GRANT ALL ON FUNCTION inmo.es_admin() TO app_inmobiliaria;
 
 
 --
--- TOC entry 5524 (class 0 OID 0)
--- Dependencies: 335
+-- TOC entry 5544 (class 0 OID 0)
+-- Dependencies: 336
 -- Name: FUNCTION es_dueno(p integer); Type: ACL; Schema: inmo; Owner: -
 --
 
@@ -2748,7 +2847,7 @@ GRANT ALL ON FUNCTION inmo.es_dueno(p integer) TO app_inmobiliaria;
 
 
 --
--- TOC entry 5525 (class 0 OID 0)
+-- TOC entry 5545 (class 0 OID 0)
 -- Dependencies: 342
 -- Name: FUNCTION fn_bloquea_mes_cerrado(); Type: ACL; Schema: inmo; Owner: -
 --
@@ -2757,8 +2856,8 @@ GRANT ALL ON FUNCTION inmo.fn_bloquea_mes_cerrado() TO app_inmobiliaria;
 
 
 --
--- TOC entry 5526 (class 0 OID 0)
--- Dependencies: 336
+-- TOC entry 5546 (class 0 OID 0)
+-- Dependencies: 337
 -- Name: FUNCTION fn_login(p_usuario text, p_clave text); Type: ACL; Schema: inmo; Owner: -
 --
 
@@ -2766,7 +2865,17 @@ GRANT ALL ON FUNCTION inmo.fn_login(p_usuario text, p_clave text) TO app_inmobil
 
 
 --
--- TOC entry 5527 (class 0 OID 0)
+-- TOC entry 5547 (class 0 OID 0)
+-- Dependencies: 350
+-- Name: FUNCTION fn_reabrir_mes(p_periodo date, p_propietario integer, p_motivo text); Type: ACL; Schema: inmo; Owner: -
+--
+
+REVOKE ALL ON FUNCTION inmo.fn_reabrir_mes(p_periodo date, p_propietario integer, p_motivo text) FROM PUBLIC;
+GRANT ALL ON FUNCTION inmo.fn_reabrir_mes(p_periodo date, p_propietario integer, p_motivo text) TO app_inmobiliaria;
+
+
+--
+-- TOC entry 5548 (class 0 OID 0)
 -- Dependencies: 320
 -- Name: FUNCTION fn_valida_modalidad_contrato(); Type: ACL; Schema: inmo; Owner: -
 --
@@ -2775,8 +2884,8 @@ GRANT ALL ON FUNCTION inmo.fn_valida_modalidad_contrato() TO app_inmobiliaria;
 
 
 --
--- TOC entry 5528 (class 0 OID 0)
--- Dependencies: 318
+-- TOC entry 5549 (class 0 OID 0)
+-- Dependencies: 347
 -- Name: FUNCTION fn_valida_roles_propiedad(); Type: ACL; Schema: inmo; Owner: -
 --
 
@@ -2784,8 +2893,8 @@ GRANT ALL ON FUNCTION inmo.fn_valida_roles_propiedad() TO app_inmobiliaria;
 
 
 --
--- TOC entry 5529 (class 0 OID 0)
--- Dependencies: 337
+-- TOC entry 5550 (class 0 OID 0)
+-- Dependencies: 338
 -- Name: FUNCTION puede_ver_propiedad(p integer); Type: ACL; Schema: inmo; Owner: -
 --
 
@@ -2793,8 +2902,8 @@ GRANT ALL ON FUNCTION inmo.puede_ver_propiedad(p integer) TO app_inmobiliaria;
 
 
 --
--- TOC entry 5530 (class 0 OID 0)
--- Dependencies: 271
+-- TOC entry 5551 (class 0 OID 0)
+-- Dependencies: 272
 -- Name: TABLE adecuaciones; Type: ACL; Schema: inmo; Owner: -
 --
 
@@ -2802,8 +2911,8 @@ GRANT SELECT,INSERT,DELETE,UPDATE ON TABLE inmo.adecuaciones TO app_inmobiliaria
 
 
 --
--- TOC entry 5532 (class 0 OID 0)
--- Dependencies: 238
+-- TOC entry 5553 (class 0 OID 0)
+-- Dependencies: 240
 -- Name: TABLE administradores_externos; Type: ACL; Schema: inmo; Owner: -
 --
 
@@ -2811,8 +2920,8 @@ GRANT SELECT,INSERT,DELETE,UPDATE ON TABLE inmo.administradores_externos TO app_
 
 
 --
--- TOC entry 5533 (class 0 OID 0)
--- Dependencies: 237
+-- TOC entry 5554 (class 0 OID 0)
+-- Dependencies: 239
 -- Name: SEQUENCE administradores_externos_id_admin_externo_seq; Type: ACL; Schema: inmo; Owner: -
 --
 
@@ -2820,8 +2929,8 @@ GRANT USAGE ON SEQUENCE inmo.administradores_externos_id_admin_externo_seq TO ap
 
 
 --
--- TOC entry 5534 (class 0 OID 0)
--- Dependencies: 234
+-- TOC entry 5555 (class 0 OID 0)
+-- Dependencies: 236
 -- Name: TABLE arrendatarios; Type: ACL; Schema: inmo; Owner: -
 --
 
@@ -2829,8 +2938,8 @@ GRANT SELECT,INSERT,DELETE,UPDATE ON TABLE inmo.arrendatarios TO app_inmobiliari
 
 
 --
--- TOC entry 5535 (class 0 OID 0)
--- Dependencies: 233
+-- TOC entry 5556 (class 0 OID 0)
+-- Dependencies: 235
 -- Name: SEQUENCE arrendatarios_id_arrendatario_seq; Type: ACL; Schema: inmo; Owner: -
 --
 
@@ -2838,8 +2947,17 @@ GRANT USAGE ON SEQUENCE inmo.arrendatarios_id_arrendatario_seq TO app_inmobiliar
 
 
 --
--- TOC entry 5536 (class 0 OID 0)
--- Dependencies: 263
+-- TOC entry 5557 (class 0 OID 0)
+-- Dependencies: 279
+-- Name: TABLE avisos_vencimiento; Type: ACL; Schema: inmo; Owner: -
+--
+
+GRANT SELECT,UPDATE ON TABLE inmo.avisos_vencimiento TO app_inmobiliaria;
+
+
+--
+-- TOC entry 5558 (class 0 OID 0)
+-- Dependencies: 264
 -- Name: TABLE bitacora_auditoria; Type: ACL; Schema: inmo; Owner: -
 --
 
@@ -2847,8 +2965,8 @@ GRANT SELECT ON TABLE inmo.bitacora_auditoria TO app_inmobiliaria;
 
 
 --
--- TOC entry 5537 (class 0 OID 0)
--- Dependencies: 245
+-- TOC entry 5559 (class 0 OID 0)
+-- Dependencies: 247
 -- Name: TABLE cierres_mes; Type: ACL; Schema: inmo; Owner: -
 --
 
@@ -2856,8 +2974,8 @@ GRANT SELECT,INSERT ON TABLE inmo.cierres_mes TO app_inmobiliaria;
 
 
 --
--- TOC entry 5538 (class 0 OID 0)
--- Dependencies: 261
+-- TOC entry 5560 (class 0 OID 0)
+-- Dependencies: 262
 -- Name: TABLE contrato_admin_propiedad; Type: ACL; Schema: inmo; Owner: -
 --
 
@@ -2865,8 +2983,8 @@ GRANT SELECT,INSERT,DELETE,UPDATE ON TABLE inmo.contrato_admin_propiedad TO app_
 
 
 --
--- TOC entry 5539 (class 0 OID 0)
--- Dependencies: 240
+-- TOC entry 5561 (class 0 OID 0)
+-- Dependencies: 242
 -- Name: TABLE contratos_administracion; Type: ACL; Schema: inmo; Owner: -
 --
 
@@ -2874,8 +2992,8 @@ GRANT SELECT,INSERT,DELETE,UPDATE ON TABLE inmo.contratos_administracion TO app_
 
 
 --
--- TOC entry 5540 (class 0 OID 0)
--- Dependencies: 239
+-- TOC entry 5562 (class 0 OID 0)
+-- Dependencies: 241
 -- Name: SEQUENCE contratos_administracion_id_contrato_adm_seq; Type: ACL; Schema: inmo; Owner: -
 --
 
@@ -2883,8 +3001,8 @@ GRANT USAGE ON SEQUENCE inmo.contratos_administracion_id_contrato_adm_seq TO app
 
 
 --
--- TOC entry 5541 (class 0 OID 0)
--- Dependencies: 236
+-- TOC entry 5563 (class 0 OID 0)
+-- Dependencies: 238
 -- Name: TABLE contratos_arriendo; Type: ACL; Schema: inmo; Owner: -
 --
 
@@ -2892,8 +3010,8 @@ GRANT SELECT,INSERT,DELETE,UPDATE ON TABLE inmo.contratos_arriendo TO app_inmobi
 
 
 --
--- TOC entry 5542 (class 0 OID 0)
--- Dependencies: 235
+-- TOC entry 5564 (class 0 OID 0)
+-- Dependencies: 237
 -- Name: SEQUENCE contratos_arriendo_id_contrato_seq; Type: ACL; Schema: inmo; Owner: -
 --
 
@@ -2901,8 +3019,8 @@ GRANT USAGE ON SEQUENCE inmo.contratos_arriendo_id_contrato_seq TO app_inmobilia
 
 
 --
--- TOC entry 5543 (class 0 OID 0)
--- Dependencies: 267
+-- TOC entry 5565 (class 0 OID 0)
+-- Dependencies: 268
 -- Name: TABLE documentos; Type: ACL; Schema: inmo; Owner: -
 --
 
@@ -2910,8 +3028,8 @@ GRANT SELECT,INSERT,DELETE,UPDATE ON TABLE inmo.documentos TO app_inmobiliaria;
 
 
 --
--- TOC entry 5544 (class 0 OID 0)
--- Dependencies: 269
+-- TOC entry 5566 (class 0 OID 0)
+-- Dependencies: 270
 -- Name: TABLE facturas_admin; Type: ACL; Schema: inmo; Owner: -
 --
 
@@ -2919,8 +3037,8 @@ GRANT SELECT,INSERT,DELETE,UPDATE ON TABLE inmo.facturas_admin TO app_inmobiliar
 
 
 --
--- TOC entry 5545 (class 0 OID 0)
--- Dependencies: 265
+-- TOC entry 5567 (class 0 OID 0)
+-- Dependencies: 266
 -- Name: TABLE historial_cierre_periodo; Type: ACL; Schema: inmo; Owner: -
 --
 
@@ -2928,8 +3046,8 @@ GRANT SELECT ON TABLE inmo.historial_cierre_periodo TO app_inmobiliaria;
 
 
 --
--- TOC entry 5546 (class 0 OID 0)
--- Dependencies: 242
+-- TOC entry 5568 (class 0 OID 0)
+-- Dependencies: 244
 -- Name: TABLE informes_mensuales; Type: ACL; Schema: inmo; Owner: -
 --
 
@@ -2937,8 +3055,8 @@ GRANT SELECT,INSERT,DELETE,UPDATE ON TABLE inmo.informes_mensuales TO app_inmobi
 
 
 --
--- TOC entry 5547 (class 0 OID 0)
--- Dependencies: 241
+-- TOC entry 5569 (class 0 OID 0)
+-- Dependencies: 243
 -- Name: SEQUENCE informes_mensuales_id_informe_seq; Type: ACL; Schema: inmo; Owner: -
 --
 
@@ -2946,8 +3064,8 @@ GRANT USAGE ON SEQUENCE inmo.informes_mensuales_id_informe_seq TO app_inmobiliar
 
 
 --
--- TOC entry 5548 (class 0 OID 0)
--- Dependencies: 232
+-- TOC entry 5570 (class 0 OID 0)
+-- Dependencies: 234
 -- Name: TABLE inventario_bienes; Type: ACL; Schema: inmo; Owner: -
 --
 
@@ -2955,8 +3073,8 @@ GRANT SELECT,INSERT,DELETE,UPDATE ON TABLE inmo.inventario_bienes TO app_inmobil
 
 
 --
--- TOC entry 5549 (class 0 OID 0)
--- Dependencies: 231
+-- TOC entry 5571 (class 0 OID 0)
+-- Dependencies: 233
 -- Name: SEQUENCE inventario_bienes_id_bien_seq; Type: ACL; Schema: inmo; Owner: -
 --
 
@@ -2964,8 +3082,8 @@ GRANT USAGE ON SEQUENCE inmo.inventario_bienes_id_bien_seq TO app_inmobiliaria;
 
 
 --
--- TOC entry 5550 (class 0 OID 0)
--- Dependencies: 244
+-- TOC entry 5572 (class 0 OID 0)
+-- Dependencies: 246
 -- Name: TABLE movimientos; Type: ACL; Schema: inmo; Owner: -
 --
 
@@ -2973,8 +3091,8 @@ GRANT SELECT,INSERT,DELETE,UPDATE ON TABLE inmo.movimientos TO app_inmobiliaria;
 
 
 --
--- TOC entry 5551 (class 0 OID 0)
--- Dependencies: 243
+-- TOC entry 5573 (class 0 OID 0)
+-- Dependencies: 245
 -- Name: SEQUENCE movimientos_id_movimiento_seq; Type: ACL; Schema: inmo; Owner: -
 --
 
@@ -2982,8 +3100,8 @@ GRANT USAGE ON SEQUENCE inmo.movimientos_id_movimiento_seq TO app_inmobiliaria;
 
 
 --
--- TOC entry 5552 (class 0 OID 0)
--- Dependencies: 260
+-- TOC entry 5574 (class 0 OID 0)
+-- Dependencies: 261
 -- Name: TABLE parametros; Type: ACL; Schema: inmo; Owner: -
 --
 
@@ -2991,8 +3109,8 @@ GRANT SELECT,UPDATE ON TABLE inmo.parametros TO app_inmobiliaria;
 
 
 --
--- TOC entry 5553 (class 0 OID 0)
--- Dependencies: 228
+-- TOC entry 5575 (class 0 OID 0)
+-- Dependencies: 230
 -- Name: SEQUENCE seq_codigo_propiedad; Type: ACL; Schema: inmo; Owner: -
 --
 
@@ -3000,8 +3118,8 @@ GRANT USAGE ON SEQUENCE inmo.seq_codigo_propiedad TO app_inmobiliaria;
 
 
 --
--- TOC entry 5554 (class 0 OID 0)
--- Dependencies: 230
+-- TOC entry 5576 (class 0 OID 0)
+-- Dependencies: 232
 -- Name: TABLE propiedades; Type: ACL; Schema: inmo; Owner: -
 --
 
@@ -3009,8 +3127,8 @@ GRANT SELECT,INSERT,DELETE,UPDATE ON TABLE inmo.propiedades TO app_inmobiliaria;
 
 
 --
--- TOC entry 5555 (class 0 OID 0)
--- Dependencies: 229
+-- TOC entry 5577 (class 0 OID 0)
+-- Dependencies: 231
 -- Name: SEQUENCE propiedades_id_propiedad_seq; Type: ACL; Schema: inmo; Owner: -
 --
 
@@ -3018,8 +3136,8 @@ GRANT USAGE ON SEQUENCE inmo.propiedades_id_propiedad_seq TO app_inmobiliaria;
 
 
 --
--- TOC entry 5557 (class 0 OID 0)
--- Dependencies: 247
+-- TOC entry 5579 (class 0 OID 0)
+-- Dependencies: 249
 -- Name: TABLE recibos; Type: ACL; Schema: inmo; Owner: -
 --
 
@@ -3027,17 +3145,8 @@ GRANT SELECT,INSERT,DELETE,UPDATE ON TABLE inmo.recibos TO app_inmobiliaria;
 
 
 --
--- TOC entry 5558 (class 0 OID 0)
--- Dependencies: 259
--- Name: TABLE usuario_modulo; Type: ACL; Schema: inmo; Owner: -
---
-
-GRANT SELECT,INSERT,DELETE,UPDATE ON TABLE inmo.usuario_modulo TO app_inmobiliaria;
-
-
---
--- TOC entry 5560 (class 0 OID 0)
--- Dependencies: 227
+-- TOC entry 5581 (class 0 OID 0)
+-- Dependencies: 229
 -- Name: TABLE usuarios; Type: ACL; Schema: inmo; Owner: -
 --
 
@@ -3045,8 +3154,8 @@ GRANT SELECT,INSERT,DELETE,UPDATE ON TABLE inmo.usuarios TO app_inmobiliaria;
 
 
 --
--- TOC entry 5561 (class 0 OID 0)
--- Dependencies: 226
+-- TOC entry 5582 (class 0 OID 0)
+-- Dependencies: 228
 -- Name: SEQUENCE usuarios_id_usuario_seq; Type: ACL; Schema: inmo; Owner: -
 --
 
@@ -3054,8 +3163,8 @@ GRANT USAGE ON SEQUENCE inmo.usuarios_id_usuario_seq TO app_inmobiliaria;
 
 
 --
--- TOC entry 5562 (class 0 OID 0)
--- Dependencies: 274
+-- TOC entry 5583 (class 0 OID 0)
+-- Dependencies: 277
 -- Name: TABLE v_contratos_por_vencer; Type: ACL; Schema: inmo; Owner: -
 --
 
@@ -3063,8 +3172,8 @@ GRANT SELECT ON TABLE inmo.v_contratos_por_vencer TO app_inmobiliaria;
 
 
 --
--- TOC entry 5563 (class 0 OID 0)
--- Dependencies: 272
+-- TOC entry 5584 (class 0 OID 0)
+-- Dependencies: 273
 -- Name: TABLE v_finanzas_mensuales; Type: ACL; Schema: inmo; Owner: -
 --
 
@@ -3072,8 +3181,8 @@ GRANT SELECT ON TABLE inmo.v_finanzas_mensuales TO app_inmobiliaria;
 
 
 --
--- TOC entry 5564 (class 0 OID 0)
--- Dependencies: 273
+-- TOC entry 5585 (class 0 OID 0)
+-- Dependencies: 274
 -- Name: TABLE v_inventario_valorizado; Type: ACL; Schema: inmo; Owner: -
 --
 
@@ -3081,7 +3190,7 @@ GRANT SELECT ON TABLE inmo.v_inventario_valorizado TO app_inmobiliaria;
 
 
 --
--- TOC entry 5565 (class 0 OID 0)
+-- TOC entry 5586 (class 0 OID 0)
 -- Dependencies: 275
 -- Name: TABLE v_rentabilidad; Type: ACL; Schema: inmo; Owner: -
 --
@@ -3090,7 +3199,7 @@ GRANT SELECT ON TABLE inmo.v_rentabilidad TO app_inmobiliaria;
 
 
 --
--- TOC entry 5566 (class 0 OID 0)
+-- TOC entry 5587 (class 0 OID 0)
 -- Dependencies: 276
 -- Name: TABLE v_rentabilidad_porcentaje; Type: ACL; Schema: inmo; Owner: -
 --
@@ -3098,11 +3207,11 @@ GRANT SELECT ON TABLE inmo.v_rentabilidad TO app_inmobiliaria;
 GRANT SELECT ON TABLE inmo.v_rentabilidad_porcentaje TO app_inmobiliaria;
 
 
--- Completed on 2026-12-14 09:53:43
+-- Completed on 2026-12-14 10:14:20
 
 --
 -- PostgreSQL database dump complete
 --
 
-\unrestrict 79NzGCgCWe51QbzjyJXZ17EnB2hEErIzTGKfw8Rqp6UVQErCeKxmq7gJ8wjlH3t
+\unrestrict dRPyHFayqFdrQt8mmIIobTVJ8gUihaaeHbxbAz5Yq5MvrgAVcMIwIV8hEicBRZJ
 

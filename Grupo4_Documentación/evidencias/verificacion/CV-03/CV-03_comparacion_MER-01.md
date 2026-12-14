@@ -44,3 +44,8 @@ Fuente: `db/inmo_esquema.sql` (pg_dump del 14/12/2026) y `docs/diseno/diagramas/
 | — | ck_garantia_max, CHECK de cédula y RUC | Hallazgo: sin respaldo en el SRS; decide la cliente |
 
 Totales: 19 tablas, 5 vistas, 41 políticas RLS, 24 disparadores. Resultado: **Conforme, con 3 hallazgos pendientes de la cliente** · Incidencias INC-14 e INC-18 cerradas.
+
+---
+
+## Inspección 3 · 14/12/2026 (después de la migración 04 · CR-03)
+19 tablas, 5 vistas, 41 políticas RLS y 25 disparadores. Cambios: rol CONTADOR asignado por el propietario (`id_contador`), `arrendatarios.tipo_identificacion` e `identificacion`, `contratos_arriendo.penalizacion`, tarifas y comisión sobre el neto en `informes_mensuales`, `avisos_vencimiento`, `fn_reabrir_mes`, validación y auditoría de `recibos`. Los tres hallazgos anteriores (recibos, garantía, identificación) quedan dentro del alcance por el CR-03. MER-01 v2 regenerado desde `db/inmo_esquema.sql` (versión 04). Resultado: **Conforme**.
