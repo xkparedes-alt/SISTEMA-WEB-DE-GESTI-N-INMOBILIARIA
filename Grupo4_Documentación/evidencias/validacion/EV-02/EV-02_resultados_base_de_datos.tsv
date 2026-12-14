@@ -1,9 +1,11 @@
 caso	prueba	requisito	esperado	obtenido	veredicto	ejecutado
-CV-07	T03	RF-12	VIGENTE,VENCIDO,TERMINADO	VIGENTE,VENCIDO,TERMINADO	CONFORME	2026-12-13 23:50:36-05
-CV-07	T05	RF-10	Registrado; fecha_fin=2032-12-31	OK filas=1 ; fecha_fin=2032-12-31	CONFORME	2026-12-13 23:50:36-05
-CV-07	T06	RF-13	estado=VENCIDO (cambio automático)	fecha_fin=2021-12-31 estado=VIGENTE	NO CONFORME	2026-12-13 23:50:36-05
-CV-07	T07	RF-14	2 columnas (fecha y motivo de terminación)	0 columna(s): ninguna	NO CONFORME	2026-12-13 23:50:36-05
-CV-07	T08	RF-10	Rechazado (solo renta tradicional)	ERROR P0001: El contrato de arrendamiento solo aplica a renta TRADICIONAL	CONFORME	2026-12-13 23:50:36-05
-CV-07	T12	RN-02	Aceptado (las partes pactan el plazo)	ERROR 23514: el nuevo registro para la relación «contratos_arriendo» viola la restricción «check» «ck_plazo_vivienda»	NO CONFORME	2026-12-13 23:50:36-05
-CV-07	T13	RN-02	El SRS no fija un tope de garantía	ERROR 23514: el nuevo registro para la relación «contratos_arriendo» viola la restricción «check» «ck_garantia_max»	HALLAZGO	2026-12-13 23:50:36-05
-CV-07	T14	RF-10	El SRS no define el formato de la cédula	ERROR 23514: el nuevo registro para la relación «arrendatarios» viola la restricción «check» «arrendatarios_cedula_check»	HALLAZGO	2026-12-13 23:50:36-05
+CV-07	T03	RF-12	VIGENTE,VENCIDO,TERMINADO	VIGENTE,VENCIDO,TERMINADO	CONFORME	2026-12-14 09:52:49-05
+CV-07	T05	RF-10	Registrado; fecha_fin=2032-12-31	OK filas=1 ; fecha_fin=2032-12-31	CONFORME	2026-12-14 09:52:49-05
+CV-07	T06	RF-13	estado=VENCIDO (cambio automático)	fecha_fin=2021-12-31 estado=VENCIDO	CONFORME	2026-12-14 09:52:49-05
+CV-07	T07	RF-14	2 columnas (fecha y motivo de terminación)	2 columna(s): fecha_terminacion,motivo_terminacion	CONFORME	2026-12-14 09:52:49-05
+CV-07	T08	RF-10	Rechazado (solo renta tradicional)	ERROR P0001: El contrato de arrendamiento solo aplica a renta TRADICIONAL	CONFORME	2026-12-14 09:52:49-05
+CV-07	T12	RN-02	Aceptado (las partes pactan el plazo)	OK filas=1	CONFORME	2026-12-14 09:52:49-05
+CV-07	T13	RN-02	El SRS no fija un tope de garantía	ERROR 23514: el nuevo registro para la relación «contratos_arriendo» viola la restricción «check» «ck_garantia_max»	HALLAZGO	2026-12-14 09:52:49-05
+CV-07	T14	RF-10	El SRS no define el formato de la cédula	ERROR 23514: el nuevo registro para la relación «arrendatarios» viola la restricción «check» «arrendatarios_cedula_check»	HALLAZGO	2026-12-14 09:52:49-05
+CV-07	T19	RF-14	Sin motivo: rechazado | con fecha y motivo: aceptado	ERROR 23514: el nuevo registro para la relación «contratos_arriendo» viola la restricción «check» «ck_terminacion_arriendo» | OK filas=1	CONFORME	2026-12-14 09:52:49-05
+CV-07	T20	RF-15	con90=1 con10=0	con90=1 con10=0	CONFORME	2026-12-14 09:52:49-05

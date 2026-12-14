@@ -1,16 +1,27 @@
 # Evidencias de verificación y validación · Grupo 4
 
-## Verificación (Grupo4_RV)
-- `Grupo4_Documentación/evidencias/verificacion/scripts/`: scripts SQL reproducibles. Orden: `00_preparar.sql` y luego `CV-05_calculos.sql`, `CV-06_cierre_mes.sql`, `CV-07_reglas_contratos_informes.sql`, `CV-08_roles_aislamiento.sql`; o todo junto con `99_ejecutar_todo.sql`.
-- Cómo ejecutar: pgAdmin 4 → base `inmobiliaria` → Query Tool → pegar el script → F5. El resultado aparece en la grilla; copiarlo (Ctrl+A, Ctrl+C) a un `.tsv` y guardar una captura.
-- Los scripts usan datos sintéticos (id 990001 en adelante, códigos VV-xx, periodos 2031–2033) y revierten todo al terminar. Solo avanzan las secuencias de id_informe e id_movimiento.
-- Ejecutar solo en el equipo local o en la VM Ubuntu 22.04. **Nunca en el servidor de producción.**
-- `CV-0X/CV-0X_resultado.tsv`: grilla real del 13/12/2026 (23:49–23:50, UTC−5), PostgreSQL 18.7, equipo de Tnte. Paredes Ximena. Ejecutado con apoyo del asistente de IA Claude por control remoto autorizado.
-- `comun/`: capturas de pgAdmin de la ejecución y de la comprobación sin residuos.
-- `CV-01` a `CV-04`: listas de inspección documental. `CV-09`: pendiente.
+Documentos que se entregan: `Grupo4_Documentación/docs/verificacion_validacion/Grupo4_RV.pdf` y `Grupo4_RVAL.pdf` (v0.2, 14/12/2026).
 
-## Validación (Grupo4_RVAL)
-- `Grupo4_Documentación/evidencias/validacion/Guion_y_hoja_de_registro_EV.md`: guion de la sesión y hoja para anotar lo observado.
-- `Grupo4_Documentación/evidencias/validacion/EV-0X/README.md`: ficha de preparación de cada escenario (trazabilidad, material, datos ficticios, criterio propuesto) y hoja de registro específica.
-- `EV-0X_resultados_base_de_datos.tsv`: resultados reales de la base que se muestran en la sesión.
-- Estado actual: los tres escenarios están **sin ejecutar**. Después de la sesión, guardar en cada carpeta la hoja llena, notas y capturas, y actualizar el RVAL.
+## Verificación (RV)
+| Carpeta | Contenido |
+|---|---|
+| `verificacion/scripts/v1_2026-12-13/` | Scripts de la primera ejecución (esquema original de 11 tablas). |
+| `verificacion/scripts/v2_2026-12-14/` | Scripts de la re-prueba, después de las migraciones 02 y 03. **Son los vigentes.** |
+| `verificacion/CV-01` a `CV-04` | Listas de inspección documental (CV-03 incluye la re-inspección del 14/12/2026). |
+| `verificacion/CV-05` a `CV-08` | `ejecucion_1_2026-12-13/` y `ejecucion_2_2026-12-14/`: grilla real de cada ejecución (.tsv). |
+| `verificacion/CV-09` | Requisitos no ejecutados (dependen de backend, frontend o despliegue). |
+| `verificacion/comun/` | Capturas de pgAdmin por ejecución: respaldo, migración, re-prueba, comprobación sin residuos y exportación del esquema. |
+
+Resultados: ejecución 1 (13/12/2026) 51 pruebas → 35 conformes, 14 no conformes, 2 hallazgos. Ejecución 2 (14/12/2026) 68 pruebas → 66 conformes, 0 no conformes, 2 hallazgos (pendientes de la cliente).
+
+### Cómo reproducir
+1. Restaurar `Grupo4_Documentación/db/inmo_esquema.sql` o aplicar `db/migraciones/` sobre la base existente.
+2. pgAdmin 4 → base `inmobiliaria` → Query Tool → abrir `scripts/v2_2026-12-14/99_ejecutar_todo.sql` → F5.
+3. Copiar la grilla (Ctrl+A, Ctrl+C) a un `.tsv` y guardar una captura.
+
+Los scripts usan datos sintéticos (id 990001 en adelante, códigos VV-xx, periodos 2031–2033) y revierten todo al terminar. Ejecutar solo en el equipo local o en la VM Ubuntu 22.04, nunca en el servidor de producción.
+
+## Validación (RVAL)
+- `validacion/Guion_y_hoja_de_registro_EV.md`: guion general de la sesión.
+- `validacion/EV-01` a `EV-03`: ficha de preparación y hoja de registro de cada escenario, con los resultados actuales de la base que se muestran a la participante.
+- Estado: **sesión pendiente**. Después de la sesión, guardar en cada carpeta la hoja llena, notas y capturas, y actualizar el RVAL.

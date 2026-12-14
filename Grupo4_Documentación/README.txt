@@ -21,7 +21,9 @@ ARCHIVOS PARA EL REPOSITORIO GITHUB
 - docs/diseno/diagramas/MER-01_Modelo_Datos.drawio
 - docs/diseno/diagramas/MER-01_Finanzas_Auditoria.drawio
 - docs/diseno/ui/PANT-01 a PANT-07 (*.drawio)
-- db/schema.sql: DDL inicial propuesto, sin ejecución verificada.
+- db/inmo_esquema.sql: esquema vigente y probado (14/12/2026); db/migraciones/: cambios aplicados.
+- db/schema.sql: DDL inicial propuesto (02/12/2026), reemplazado por inmo_esquema.sql.
+- docs/diseno/diagramas/MER-01_v2_esquema_inmo.drawio: modelo físico generado desde el esquema vigente.
 - evidencia/MER_Manuscrito_Grupo4.webp: fotografía original del boceto.
 
 REVISIÓN / PENDIENTES QUE NO DEBEN DECLARARSE COMO APROBADOS
@@ -46,3 +48,9 @@ REVISIÓN / PENDIENTES QUE NO DEBEN DECLARARSE COMO APROBADOS
 - Subir exclusivamente Grupo4_DAS.pdf y Grupo4_DADS.pdf en una sola entrega.
 - Comentar en la tarea el enlace real del repositorio.
 - Preparar sustentación conjunta de 10 minutos, sin diapositivas obligatorias.
+
+
+ACTIVIDAD 3 · VERIFICACIÓN Y VALIDACIÓN (14/12/2026)
+- docs/verificacion_validacion/Grupo4_RV.pdf   | Registro Integrado de Verificación v0.2
+- docs/verificacion_validacion/Grupo4_RVAL.pdf | Registro Integrado de Validación v0.2
+- evidencias/verificacion/ y evidencias/validacion/: evidencias (ver evidencias/README.md)

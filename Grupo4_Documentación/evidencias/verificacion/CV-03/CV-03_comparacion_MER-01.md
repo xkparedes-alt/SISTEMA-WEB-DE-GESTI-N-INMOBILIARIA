@@ -21,3 +21,26 @@ Catálogo leído el 13/12/2026 23:41 con catalogo_esquema.sql (PostgreSQL 18.7, 
 | — | ux_arriendo_vigente / ux_adm_vigente (un contrato vigente por propiedad) | Coherente con RN-14 |
 
 Resultado: No conforme · Incidencias: INC-01, INC-02, INC-05, INC-14
+
+---
+
+## Re-inspección · 14/12/2026 (después de las migraciones 02 y 03)
+Fuente: `db/inmo_esquema.sql` (pg_dump del 14/12/2026) y `docs/diseno/diagramas/MER-01_v2_esquema_inmo.drawio`.
+
+| Entidad / atributo (SRS §5.4) | Esquema actual | Resultado |
+|---|---|---|
+| Usuario: rol y módulos asignados | usuarios.rol (ADMINISTRADOR, PROPIETARIO, ASISTENTE) + usuario_modulo | Coherente |
+| Propiedad: costo y año de adquisición | costo_adquisicion, fecha_adquisicion | Coherente |
+| Contrato de arrendamiento: terminación | fecha_terminacion, motivo_terminacion (obligatorios si TERMINADO) | Coherente |
+| Contrato de administración: una o varias propiedades | contrato_admin_propiedad (N:M) | Coherente |
+| Factura del administrador externo | facturas_admin | Coherente |
+| Informe mensual: origen; comisión solo con contrato vigente | informes_mensuales.origen, id_contrato_adm; fn_registrar_informe | Coherente |
+| Adecuación | adecuaciones | Coherente |
+| Periodo mensual por mes y propietario | cierres_mes (PK periodo + id_propietario) | Coherente |
+| Documento (metadatos, ≤ 10 MB, hash) | documentos | Coherente |
+| Bitácora e historial de cierres (solo inserción) | bitacora_auditoria, historial_cierre_periodo + disparadores | Coherente |
+| Importes NUMERIC | NUMERIC(14,2) en todas las columnas de dinero | Coherente |
+| — | recibos (con RLS) | Hallazgo: sin RF; decide la cliente |
+| — | ck_garantia_max, CHECK de cédula y RUC | Hallazgo: sin respaldo en el SRS; decide la cliente |
+
+Totales: 19 tablas, 5 vistas, 41 políticas RLS, 24 disparadores. Resultado: **Conforme, con 3 hallazgos pendientes de la cliente** · Incidencias INC-14 e INC-18 cerradas.

@@ -8,19 +8,19 @@
 | Trazabilidad | ST-01 · HU-12, HU-15, HU-16 · UC-08, UC-09 · DA-03 · RF-28, RF-34, RF-35, RF-36 a RF-38 · RN-09, RN-11 |
 | Participante prevista | Ing. Eleana Jerez Villota (docente como cliente simulada) |
 | Observador / registro | Tnte. Paredes Ximena / Subt. Cabezas Kevin |
-| Objeto validado | Prototipo(s) de baja fidelidad, no aprobados, y resultados reales de la base de datos (RV v0.1, caso CV-06) |
+| Objeto validado | Prototipo(s) de baja fidelidad, no aprobados, y resultados reales de la base de datos (RV v0.2, caso CV-06) |
 | Datos ficticios | Ingresos $1 000,00, comisión $300,00, egresos $150,00 (utilidad $550,00); ejemplo del SRS para rentabilidad: inversión 80 000 + 5 000 + 3 000 = $88 000 y utilidad anual $8 800 (10,00 %). |
-| Lo que muestra la base hoy | Resultado real de la base (RV): la vista v_finanzas_mensuales da utilidad $550,00; el mes cerrado bloquea crear, modificar, eliminar y mover movimientos; solo el administrador puede cerrar y el cierre afecta a todos los propietarios. |
+| Lo que muestra la base hoy | Resultado real de la base (RV v0.2, 14/12/2026): utilidad neta $550,00; inversión total $88 000,00 y rentabilidad 10,00 %; el propietario o el administrador cierran el mes de cada propietario; el mes cerrado bloquea crear, modificar, eliminar y mover movimientos; cada cierre queda en el historial y la bitácora. |
 | Criterio de éxito propuesto | La participante interpreta correctamente la utilidad y la rentabilidad, confirma que el cierre protege sus datos y decide quién cierra el mes y cómo se corrige un error después del cierre. |
-| Incidencias relacionadas | INC-08, INC-09 (RV); cierre de PD-05 |
+| Incidencias relacionadas | Cierre de PD-05 (reapertura); INC-08 e INC-09 ya corregidas en la base |
 
 **Limitación:** se valida un prototipo y reglas de la base de datos, no un sistema funcional. Un resultado favorable no equivale a validar el producto completo.
 
 ## Material para la sesión
 - `Grupo4_Documentación/docs/diseno/ui/PANT-06_Reportes.drawio`
 - `Grupo4_Documentación/docs/diseno/ui/PANT-07_Rentabilidad.drawio`
-- Resultados reales de la base: `EV-03_resultados_base_de_datos.tsv` (copiados del RV, ejecución del 13/12/2026).
-- Para mostrarlos en vivo: `Grupo4_Documentación/evidencias/verificacion/scripts/00_preparar.sql` y `CV-06_cierre_mes.sql` en pgAdmin (datos ficticios, se revierten al terminar).
+- Resultados reales de la base: `EV-03_resultados_base_de_datos.tsv` (copiados del RV v0.2, ejecución del 14/12/2026).
+- Para mostrarlos en vivo: `Grupo4_Documentación/evidencias/verificacion/scripts/v2_2026-12-14/00_preparar.sql` y `CV-06_cierre_mes.sql` en pgAdmin (datos ficticios, se revierten al terminar).
 
 ## Hoja de registro (llenar durante la sesión)
 Fecha y hora: ______________ Duración: ______ Lugar o medio: ______________
@@ -30,7 +30,7 @@ Fecha y hora: ______________ Duración: ______ Lugar o medio: ______________
 2. Lea en PANT-06 la utilidad del mes y explique de dónde sale.
    - Respuesta: ______________________________________________
    - Dudas, errores o tiempo: _________________________________
-3. ¿Quién debe cerrar el mes: usted, el administrador del sistema o ambos? ¿El cierre debe ser por propietario? (PD-05, HU-15)
+3. Hoy cierran el mes usted o el administrador del sistema, y el cierre es por propietario. ¿Está de acuerdo? (HU-15)
    - Respuesta: ______________________________________________
    - Dudas, errores o tiempo: _________________________________
 4. Si descubre un error en un mes ya cerrado, ¿cómo quiere corregirlo? (PD-05)

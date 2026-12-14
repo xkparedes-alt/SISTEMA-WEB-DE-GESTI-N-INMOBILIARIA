@@ -1,0 +1,20 @@
+caso	prueba	requisito	esperado	obtenido	veredicto	ejecutado
+CV-08	T00	Preparación	6 inserciones OK	OK filas=3 | OK filas=2 | OK filas=1 | OK filas=1 | OK filas=1 | OK filas=1	CONFORME	2026-12-14 09:52:49-05
+CV-08	T01	RF-05	VV-A1	VV-A1	CONFORME	2026-12-14 09:52:49-05
+CV-08	T02	RF-05	VV-B1	VV-B1	CONFORME	2026-12-14 09:52:49-05
+CV-08	T03	RF-08	VV-A1,VV-B1	VV-A1,VV-B1	CONFORME	2026-12-14 09:52:49-05
+CV-08	T04	RF-05	0	0	CONFORME	2026-12-14 09:52:49-05
+CV-08	T05	RF-05	OK filas=0 (sin efecto)	OK filas=0	CONFORME	2026-12-14 09:52:49-05
+CV-08	T06	RF-05	Rechazado por política RLS	ERROR 42501: el nuevo registro viola la política de seguridad de registros para la tabla «propiedades»	CONFORME	2026-12-14 09:52:49-05
+CV-08	T07	RF-05	0	0	CONFORME	2026-12-14 09:52:49-05
+CV-08	T08	RF-05	0 (RLS de recibos)	0	CONFORME	2026-12-14 09:52:49-05
+CV-08	T09	RF-06	0	0	CONFORME	2026-12-14 09:52:49-05
+CV-08	T10	RNF-03	0 sin bcrypt	0 sin bcrypt de 8 usuarios	CONFORME	2026-12-14 09:52:49-05
+CV-08	T11	RNF-03	true	true	CONFORME	2026-12-14 09:52:49-05
+CV-08	T12	RF-06	correcta=1 incorrecta=0	correcta=1 incorrecta=0	CONFORME	2026-12-14 09:52:49-05
+CV-08	T13	RN-15	ADMINISTRADOR,PROPIETARIO,ASISTENTE	ADMINISTRADOR,PROPIETARIO,ASISTENTE	CONFORME	2026-12-14 09:52:49-05
+CV-08	T14	RF-05	Tablas sin RLS: ninguna	ninguna	CONFORME	2026-12-14 09:52:49-05
+CV-08	T15	RF-05	VV-A1	VV-A1	CONFORME	2026-12-14 09:52:49-05
+CV-08	T16	RF-09	OK filas=1	OK filas=1	CONFORME	2026-12-14 09:52:49-05
+CV-08	T17	RF-09	Rechazado por política RLS	ERROR 42501: el nuevo registro viola la política de seguridad de registros para la tabla «movimientos»	CONFORME	2026-12-14 09:52:49-05
+CV-08	T18	RN-07	Rechazado	ERROR P0001: Solo el propietario o el administrador del sistema registran el informe mensual (RN-07)	CONFORME	2026-12-14 09:52:49-05

@@ -1,4 +1,17 @@
 # SISTEMA-WEB-DE-GESTION-INMOBILIARIA
+Grupo 4 · Ingeniería en Software · ESPE · Modelos de Procesos de Desarrollo de Software
+
+## Entregables vigentes
+| Actividad | Documento | Ubicación |
+|---|---|---|
+| Verificación (ISO/IEC/IEEE 12207:2026 §6.4.9) | Grupo4_RV.pdf v0.2 | `Grupo4_Documentación/docs/verificacion_validacion/` |
+| Validación (ISO/IEC/IEEE 12207:2026 §6.4.11) | Grupo4_RVAL.pdf v0.2 | `Grupo4_Documentación/docs/verificacion_validacion/` |
+| Análisis | Grupo4_DAS.pdf | `Grupo4_Documentación/docs/analisis/` |
+| Arquitectura y diseño | Grupo4_DADS.pdf | `Grupo4_Documentación/docs/diseno/` |
+| Base de datos | inmo_esquema.sql y migraciones | `Grupo4_Documentación/db/` |
+| Evidencias | Scripts, resultados y capturas | `Grupo4_Documentación/evidencias/` |
+
+---
 ACTIVIDAD 2 · SISTEMA WEB DE GESTIÓN INMOBILIARIA · GRUPO 4
 Fecha del borrador: 02/12/2026
 

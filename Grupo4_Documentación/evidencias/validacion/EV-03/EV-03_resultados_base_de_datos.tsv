@@ -1,11 +1,15 @@
 caso	prueba	requisito	esperado	obtenido	veredicto	ejecutado
-CV-05	T06	RF-28	550.00	550.00	CONFORME	2026-12-13 23:49:01-05
-CV-05	T07	RF-28	ingresos=1000.00 comision=300.00 egresos=150.00	ingresos=1000.00 comision=300.00 egresos=150.00	CONFORME	2026-12-13 23:49:01-05
-CV-06	T02	RF-34	Cierre registrado (OK filas=1)	OK filas=1	CONFORME	2026-12-13 23:49:01-05
-CV-06	T03	RN-17	cerrado_por=990002 fecha_hora_registrada=true	cerrado_por=990002 fecha_hora_registrada=true	CONFORME	2026-12-13 23:49:01-05
-CV-06	T04	RF-35	Rechazado: el mes está cerrado	ERROR P0001: El mes 03/2031 estÃ¡ cerrado: no se pueden registrar, modificar ni anular movimientos	CONFORME	2026-12-13 23:49:01-05
-CV-06	T05	RF-35	Rechazado: el mes está cerrado	ERROR P0001: El mes 03/2031 estÃ¡ cerrado: no se pueden registrar, modificar ni anular movimientos	CONFORME	2026-12-13 23:49:01-05
-CV-06	T06	RF-35	Rechazado: el mes está cerrado	ERROR P0001: El mes 03/2031 estÃ¡ cerrado: no se pueden registrar, modificar ni anular movimientos	CONFORME	2026-12-13 23:49:01-05
-CV-06	T09	RF-34	Aceptado: HU-15 permite al propietario cerrar el mes	ERROR 42501: el nuevo registro viola la política de seguridad de registros para la tabla «cierres_mes»	NO CONFORME	2026-12-13 23:49:01-05
-CV-06	T10	RF-34	1 o más columnas que identifiquen al propietario	0 columna(s) de propietario en cierres_mes	NO CONFORME	2026-12-13 23:49:01-05
-CV-06	T11	RF-35	Aceptado: el cierre es por propietario y B no cerró marzo	ERROR P0001: El mes 03/2031 estÃ¡ cerrado: no se pueden registrar, modificar ni anular movimientos	NO CONFORME	2026-12-13 23:49:01-05
+CV-05	T06	RF-28	550.00	550.00	CONFORME	2026-12-14 09:52:49-05
+CV-05	T07	RF-28	ingresos=1000.00 comision=300.00 egresos=150.00	ingresos=1000.00 comision=300.00 egresos=150.00	CONFORME	2026-12-14 09:52:49-05
+CV-05	T10	RF-36	550.00 (la adecuación va aparte)	550.00	CONFORME	2026-12-14 09:52:49-05
+CV-05	T11	RF-38	inversion=88000.00 utilidad=8800.00 rentabilidad=10.00	inversion=88000.00 utilidad=8800.00 rentabilidad=10.00	CONFORME	2026-12-14 09:52:49-05
+CV-06	T02	RF-34	Cierre registrado (OK filas=1)	OK filas=1	CONFORME	2026-12-14 09:52:49-05
+CV-06	T03	RN-17	cerrado_por=990002 fecha_hora_registrada=true	cerrado_por=990002 fecha_hora_registrada=true	CONFORME	2026-12-14 09:52:49-05
+CV-06	T04	RF-35	Rechazado: el mes está cerrado	ERROR P0001: El mes 03/2031 está cerrado: no se pueden registrar, modificar ni anular sus movimientos (RF-35)	CONFORME	2026-12-14 09:52:49-05
+CV-06	T05	RF-35	Rechazado: el mes está cerrado	ERROR P0001: El mes 03/2031 está cerrado: no se pueden registrar, modificar ni anular sus movimientos (RF-35)	CONFORME	2026-12-14 09:52:49-05
+CV-06	T06	RF-35	Rechazado: el mes está cerrado	ERROR P0001: El mes 03/2031 está cerrado: no se pueden registrar, modificar ni anular sus movimientos (RF-35)	CONFORME	2026-12-14 09:52:49-05
+CV-06	T09	RF-34	Aceptado: HU-15 permite al propietario cerrar el mes	OK filas=1	CONFORME	2026-12-14 09:52:49-05
+CV-06	T10	RF-34	1 o más columnas que identifiquen al propietario	1 columna(s) de propietario en cierres_mes	CONFORME	2026-12-14 09:52:49-05
+CV-06	T11	RF-35	Aceptado: el cierre es por propietario y B no cerró marzo	OK filas=1	CONFORME	2026-12-14 09:52:49-05
+CV-06	T13	RN-17	CIERRE propietario=990001 usuario=990002	CIERRE propietario=990001 usuario=990002	CONFORME	2026-12-14 09:52:49-05
+CV-06	T16	RF-39	admin=true propietario=0	admin=true propietario=0	CONFORME	2026-12-14 09:52:49-05

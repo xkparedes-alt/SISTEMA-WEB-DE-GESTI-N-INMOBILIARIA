@@ -8,18 +8,18 @@
 | Trazabilidad | ST-01, ST-04 · HU-10, HU-11 · UC-06, UC-07 · DA-02 · DS-01 · RF-24 a RF-27 · RN-04, RN-05, RN-07 |
 | Participante prevista | Ing. Eleana Jerez Villota (docente como cliente simulada) |
 | Observador / registro | Tnte. Paredes Ximena / Subt. Cabezas Kevin |
-| Objeto validado | Prototipo(s) de baja fidelidad, no aprobados, y resultados reales de la base de datos (RV v0.1, caso CV-05) |
+| Objeto validado | Prototipo(s) de baja fidelidad, no aprobados, y resultados reales de la base de datos (RV v0.2, caso CV-05) |
 | Datos ficticios | Propiedad temporal ficticia VV-T01; contrato de administración al 30 %; informe Airbnb de marzo: 5 reservas, 12 noches, $1 000,00; egreso de mantenimiento $150,00. |
-| Lo que muestra la base hoy | Resultado real de la base (RV, 13/12/2026): comisión $300,00; utilidad neta $550,00. El administrador del sistema no puede registrar el informe (CV-07 T10); una propiedad temporal sin contrato no puede registrarlo (T11); un contrato vencido sigue generando comisión (T17). |
+| Lo que muestra la base hoy | Resultado real de la base (RV v0.2, 14/12/2026): comisión $300,00 y utilidad neta $550,00; el propietario o el administrador registran el informe y el asistente no; sin contrato de administración vigente en el periodo, el informe se registra con comisión $0,00 y sin egreso; el informe guarda su origen. |
 | Criterio de éxito propuesto | La participante identifica la comisión de $300,00 y la utilidad de $550,00 sin ayuda, reconoce el flujo de PANT-05 como útil y responde PD-01 y PD-13. |
-| Incidencias relacionadas | INC-06, INC-07 (RV); cierre de PD-01 y PD-13 |
+| Incidencias relacionadas | Cierre de PD-01 y PD-13 (INC-06 e INC-07 ya corregidas en la base) |
 
 **Limitación:** se valida un prototipo y reglas de la base de datos, no un sistema funcional. Un resultado favorable no equivale a validar el producto completo.
 
 ## Material para la sesión
 - `Grupo4_Documentación/docs/diseno/ui/PANT-05_Comisiones.drawio`
-- Resultados reales de la base: `EV-01_resultados_base_de_datos.tsv` (copiados del RV, ejecución del 13/12/2026).
-- Para mostrarlos en vivo: `Grupo4_Documentación/evidencias/verificacion/scripts/00_preparar.sql` y `CV-05_calculos.sql` en pgAdmin (datos ficticios, se revierten al terminar).
+- Resultados reales de la base: `EV-01_resultados_base_de_datos.tsv` (copiados del RV v0.2, ejecución del 14/12/2026).
+- Para mostrarlos en vivo: `Grupo4_Documentación/evidencias/verificacion/scripts/v2_2026-12-14/00_preparar.sql` y `CV-05_calculos.sql` en pgAdmin (datos ficticios, se revierten al terminar).
 
 ## Hoja de registro (llenar durante la sesión)
 Fecha y hora: ______________ Duración: ______ Lugar o medio: ______________
@@ -35,10 +35,10 @@ Fecha y hora: ______________ Duración: ______ Lugar o medio: ______________
 4. ¿La comisión se calcula sobre el total de reservas o sobre el neto de tarifas de plataforma y limpieza? (PD-01)
    - Respuesta: ______________________________________________
    - Dudas, errores o tiempo: _________________________________
-5. Si una propiedad temporal no tiene administrador externo, ¿cómo debe tratarse? (PD-13, RN-04)
+5. Si una propiedad temporal no tiene administrador externo, hoy se registra el informe sin comisión. ¿Es correcto? (PD-13, RN-04)
    - Respuesta: ______________________________________________
    - Dudas, errores o tiempo: _________________________________
-6. ¿Quién debe poder registrar el informe mensual: usted, el administrador del sistema, ambos? (RN-07)
+6. Hoy registran el informe usted o el administrador del sistema, y el asistente no. ¿Está de acuerdo? (RN-07)
    - Respuesta: ______________________________________________
    - Dudas, errores o tiempo: _________________________________
 
