@@ -2,12 +2,12 @@
 -- PostgreSQL database dump
 --
 
-\restrict dRPyHFayqFdrQt8mmIIobTVJ8gUihaaeHbxbAz5Yq5MvrgAVcMIwIV8hEicBRZJ
+\restrict CYBebdUgTLKdJgxksr7FmCJSxZ3YNt6X5PE9tRfFo88n6KuorLb36MWXZfUEDdc
 
 -- Dumped from database version 18.7
 -- Dumped by pg_dump version 18.7
 
--- Started on 2026-12-14 10:14:20
+-- Started on 2026-12-14 10:22:27
 
 SET statement_timeout = 0;
 SET lock_timeout = 0;
@@ -293,7 +293,7 @@ END $$;
 
 
 --
--- TOC entry 351 (class 1255 OID 17391)
+-- TOC entry 352 (class 1255 OID 17391)
 -- Name: fn_generar_avisos(); Type: FUNCTION; Schema: inmo; Owner: -
 --
 
@@ -359,7 +359,7 @@ $$;
 
 
 --
--- TOC entry 350 (class 1255 OID 17358)
+-- TOC entry 351 (class 1255 OID 17358)
 -- Name: fn_reabrir_mes(date, integer, text); Type: FUNCTION; Schema: inmo; Owner: -
 --
 
@@ -850,6 +850,7 @@ CREATE TABLE inmo.contratos_arriendo (
     fecha_terminacion date,
     motivo_terminacion character varying(200),
     penalizacion numeric(14,2),
+    plazo_menor_24_meses boolean GENERATED ALWAYS AS ((((destino)::text = 'VIVIENDA'::text) AND (plazo_meses < 24))) STORED,
     CONSTRAINT ck_garantia_max CHECK ((garantia <= (canon * (2)::numeric))),
     CONSTRAINT contratos_arriendo_canon_check CHECK ((canon > (0)::numeric)),
     CONSTRAINT contratos_arriendo_dia_pago_check CHECK (((dia_pago >= 1) AND (dia_pago <= 28))),
@@ -857,6 +858,24 @@ CREATE TABLE inmo.contratos_arriendo (
     CONSTRAINT contratos_arriendo_penalizacion_check CHECK ((penalizacion >= (0)::numeric)),
     CONSTRAINT contratos_arriendo_periodicidad_pago_check CHECK (((periodicidad_pago)::text = ANY ((ARRAY['MENSUAL'::character varying, 'BIMESTRAL'::character varying, 'TRIMESTRAL'::character varying, 'SEMESTRAL'::character varying, 'ANUAL'::character varying])::text[])))
 );
+
+
+--
+-- TOC entry 5563 (class 0 OID 0)
+-- Dependencies: 238
+-- Name: COLUMN contratos_arriendo.penalizacion; Type: COMMENT; Schema: inmo; Owner: -
+--
+
+COMMENT ON COLUMN inmo.contratos_arriendo.penalizacion IS 'Penalización pactada (opcional). CR-03 ajustado el 14/12/2026';
+
+
+--
+-- TOC entry 5564 (class 0 OID 0)
+-- Dependencies: 238
+-- Name: COLUMN contratos_arriendo.plazo_menor_24_meses; Type: COMMENT; Schema: inmo; Owner: -
+--
+
+COMMENT ON COLUMN inmo.contratos_arriendo.plazo_menor_24_meses IS 'Aviso: contrato de vivienda menor a 24 meses (Ley de Inquilinato)';
 
 
 --
@@ -1212,7 +1231,7 @@ CREATE TABLE inmo.recibos (
 
 
 --
--- TOC entry 5578 (class 0 OID 0)
+-- TOC entry 5580 (class 0 OID 0)
 -- Dependencies: 249
 -- Name: TABLE recibos; Type: COMMENT; Schema: inmo; Owner: -
 --
@@ -1260,7 +1279,7 @@ CREATE TABLE inmo.usuarios (
 
 
 --
--- TOC entry 5580 (class 0 OID 0)
+-- TOC entry 5582 (class 0 OID 0)
 -- Dependencies: 229
 -- Name: TABLE usuarios; Type: COMMENT; Schema: inmo; Owner: -
 --
@@ -1515,15 +1534,6 @@ ALTER TABLE ONLY inmo.bitacora_auditoria
 
 ALTER TABLE ONLY inmo.cierres_mes
     ADD CONSTRAINT cierres_mes_pkey PRIMARY KEY (periodo, id_propietario);
-
-
---
--- TOC entry 5160 (class 2606 OID 17342)
--- Name: contratos_arriendo ck_plazo_vivienda_penalizacion; Type: CHECK CONSTRAINT; Schema: inmo; Owner: -
---
-
-ALTER TABLE inmo.contratos_arriendo
-    ADD CONSTRAINT ck_plazo_vivienda_penalizacion CHECK ((((destino)::text <> 'VIVIENDA'::text) OR (plazo_meses >= 24) OR (COALESCE(penalizacion, (0)::numeric) > (0)::numeric))) NOT VALID;
 
 
 --
@@ -2866,7 +2876,7 @@ GRANT ALL ON FUNCTION inmo.fn_login(p_usuario text, p_clave text) TO app_inmobil
 
 --
 -- TOC entry 5547 (class 0 OID 0)
--- Dependencies: 350
+-- Dependencies: 351
 -- Name: FUNCTION fn_reabrir_mes(p_periodo date, p_propietario integer, p_motivo text); Type: ACL; Schema: inmo; Owner: -
 --
 
@@ -3001,7 +3011,7 @@ GRANT USAGE ON SEQUENCE inmo.contratos_administracion_id_contrato_adm_seq TO app
 
 
 --
--- TOC entry 5563 (class 0 OID 0)
+-- TOC entry 5565 (class 0 OID 0)
 -- Dependencies: 238
 -- Name: TABLE contratos_arriendo; Type: ACL; Schema: inmo; Owner: -
 --
@@ -3010,7 +3020,7 @@ GRANT SELECT,INSERT,DELETE,UPDATE ON TABLE inmo.contratos_arriendo TO app_inmobi
 
 
 --
--- TOC entry 5564 (class 0 OID 0)
+-- TOC entry 5566 (class 0 OID 0)
 -- Dependencies: 237
 -- Name: SEQUENCE contratos_arriendo_id_contrato_seq; Type: ACL; Schema: inmo; Owner: -
 --
@@ -3019,7 +3029,7 @@ GRANT USAGE ON SEQUENCE inmo.contratos_arriendo_id_contrato_seq TO app_inmobilia
 
 
 --
--- TOC entry 5565 (class 0 OID 0)
+-- TOC entry 5567 (class 0 OID 0)
 -- Dependencies: 268
 -- Name: TABLE documentos; Type: ACL; Schema: inmo; Owner: -
 --
@@ -3028,7 +3038,7 @@ GRANT SELECT,INSERT,DELETE,UPDATE ON TABLE inmo.documentos TO app_inmobiliaria;
 
 
 --
--- TOC entry 5566 (class 0 OID 0)
+-- TOC entry 5568 (class 0 OID 0)
 -- Dependencies: 270
 -- Name: TABLE facturas_admin; Type: ACL; Schema: inmo; Owner: -
 --
@@ -3037,7 +3047,7 @@ GRANT SELECT,INSERT,DELETE,UPDATE ON TABLE inmo.facturas_admin TO app_inmobiliar
 
 
 --
--- TOC entry 5567 (class 0 OID 0)
+-- TOC entry 5569 (class 0 OID 0)
 -- Dependencies: 266
 -- Name: TABLE historial_cierre_periodo; Type: ACL; Schema: inmo; Owner: -
 --
@@ -3046,7 +3056,7 @@ GRANT SELECT ON TABLE inmo.historial_cierre_periodo TO app_inmobiliaria;
 
 
 --
--- TOC entry 5568 (class 0 OID 0)
+-- TOC entry 5570 (class 0 OID 0)
 -- Dependencies: 244
 -- Name: TABLE informes_mensuales; Type: ACL; Schema: inmo; Owner: -
 --
@@ -3055,7 +3065,7 @@ GRANT SELECT,INSERT,DELETE,UPDATE ON TABLE inmo.informes_mensuales TO app_inmobi
 
 
 --
--- TOC entry 5569 (class 0 OID 0)
+-- TOC entry 5571 (class 0 OID 0)
 -- Dependencies: 243
 -- Name: SEQUENCE informes_mensuales_id_informe_seq; Type: ACL; Schema: inmo; Owner: -
 --
@@ -3064,7 +3074,7 @@ GRANT USAGE ON SEQUENCE inmo.informes_mensuales_id_informe_seq TO app_inmobiliar
 
 
 --
--- TOC entry 5570 (class 0 OID 0)
+-- TOC entry 5572 (class 0 OID 0)
 -- Dependencies: 234
 -- Name: TABLE inventario_bienes; Type: ACL; Schema: inmo; Owner: -
 --
@@ -3073,7 +3083,7 @@ GRANT SELECT,INSERT,DELETE,UPDATE ON TABLE inmo.inventario_bienes TO app_inmobil
 
 
 --
--- TOC entry 5571 (class 0 OID 0)
+-- TOC entry 5573 (class 0 OID 0)
 -- Dependencies: 233
 -- Name: SEQUENCE inventario_bienes_id_bien_seq; Type: ACL; Schema: inmo; Owner: -
 --
@@ -3082,7 +3092,7 @@ GRANT USAGE ON SEQUENCE inmo.inventario_bienes_id_bien_seq TO app_inmobiliaria;
 
 
 --
--- TOC entry 5572 (class 0 OID 0)
+-- TOC entry 5574 (class 0 OID 0)
 -- Dependencies: 246
 -- Name: TABLE movimientos; Type: ACL; Schema: inmo; Owner: -
 --
@@ -3091,7 +3101,7 @@ GRANT SELECT,INSERT,DELETE,UPDATE ON TABLE inmo.movimientos TO app_inmobiliaria;
 
 
 --
--- TOC entry 5573 (class 0 OID 0)
+-- TOC entry 5575 (class 0 OID 0)
 -- Dependencies: 245
 -- Name: SEQUENCE movimientos_id_movimiento_seq; Type: ACL; Schema: inmo; Owner: -
 --
@@ -3100,7 +3110,7 @@ GRANT USAGE ON SEQUENCE inmo.movimientos_id_movimiento_seq TO app_inmobiliaria;
 
 
 --
--- TOC entry 5574 (class 0 OID 0)
+-- TOC entry 5576 (class 0 OID 0)
 -- Dependencies: 261
 -- Name: TABLE parametros; Type: ACL; Schema: inmo; Owner: -
 --
@@ -3109,7 +3119,7 @@ GRANT SELECT,UPDATE ON TABLE inmo.parametros TO app_inmobiliaria;
 
 
 --
--- TOC entry 5575 (class 0 OID 0)
+-- TOC entry 5577 (class 0 OID 0)
 -- Dependencies: 230
 -- Name: SEQUENCE seq_codigo_propiedad; Type: ACL; Schema: inmo; Owner: -
 --
@@ -3118,7 +3128,7 @@ GRANT USAGE ON SEQUENCE inmo.seq_codigo_propiedad TO app_inmobiliaria;
 
 
 --
--- TOC entry 5576 (class 0 OID 0)
+-- TOC entry 5578 (class 0 OID 0)
 -- Dependencies: 232
 -- Name: TABLE propiedades; Type: ACL; Schema: inmo; Owner: -
 --
@@ -3127,7 +3137,7 @@ GRANT SELECT,INSERT,DELETE,UPDATE ON TABLE inmo.propiedades TO app_inmobiliaria;
 
 
 --
--- TOC entry 5577 (class 0 OID 0)
+-- TOC entry 5579 (class 0 OID 0)
 -- Dependencies: 231
 -- Name: SEQUENCE propiedades_id_propiedad_seq; Type: ACL; Schema: inmo; Owner: -
 --
@@ -3136,7 +3146,7 @@ GRANT USAGE ON SEQUENCE inmo.propiedades_id_propiedad_seq TO app_inmobiliaria;
 
 
 --
--- TOC entry 5579 (class 0 OID 0)
+-- TOC entry 5581 (class 0 OID 0)
 -- Dependencies: 249
 -- Name: TABLE recibos; Type: ACL; Schema: inmo; Owner: -
 --
@@ -3145,7 +3155,7 @@ GRANT SELECT,INSERT,DELETE,UPDATE ON TABLE inmo.recibos TO app_inmobiliaria;
 
 
 --
--- TOC entry 5581 (class 0 OID 0)
+-- TOC entry 5583 (class 0 OID 0)
 -- Dependencies: 229
 -- Name: TABLE usuarios; Type: ACL; Schema: inmo; Owner: -
 --
@@ -3154,7 +3164,7 @@ GRANT SELECT,INSERT,DELETE,UPDATE ON TABLE inmo.usuarios TO app_inmobiliaria;
 
 
 --
--- TOC entry 5582 (class 0 OID 0)
+-- TOC entry 5584 (class 0 OID 0)
 -- Dependencies: 228
 -- Name: SEQUENCE usuarios_id_usuario_seq; Type: ACL; Schema: inmo; Owner: -
 --
@@ -3163,7 +3173,7 @@ GRANT USAGE ON SEQUENCE inmo.usuarios_id_usuario_seq TO app_inmobiliaria;
 
 
 --
--- TOC entry 5583 (class 0 OID 0)
+-- TOC entry 5585 (class 0 OID 0)
 -- Dependencies: 277
 -- Name: TABLE v_contratos_por_vencer; Type: ACL; Schema: inmo; Owner: -
 --
@@ -3172,7 +3182,7 @@ GRANT SELECT ON TABLE inmo.v_contratos_por_vencer TO app_inmobiliaria;
 
 
 --
--- TOC entry 5584 (class 0 OID 0)
+-- TOC entry 5586 (class 0 OID 0)
 -- Dependencies: 273
 -- Name: TABLE v_finanzas_mensuales; Type: ACL; Schema: inmo; Owner: -
 --
@@ -3181,7 +3191,7 @@ GRANT SELECT ON TABLE inmo.v_finanzas_mensuales TO app_inmobiliaria;
 
 
 --
--- TOC entry 5585 (class 0 OID 0)
+-- TOC entry 5587 (class 0 OID 0)
 -- Dependencies: 274
 -- Name: TABLE v_inventario_valorizado; Type: ACL; Schema: inmo; Owner: -
 --
@@ -3190,7 +3200,7 @@ GRANT SELECT ON TABLE inmo.v_inventario_valorizado TO app_inmobiliaria;
 
 
 --
--- TOC entry 5586 (class 0 OID 0)
+-- TOC entry 5588 (class 0 OID 0)
 -- Dependencies: 275
 -- Name: TABLE v_rentabilidad; Type: ACL; Schema: inmo; Owner: -
 --
@@ -3199,7 +3209,7 @@ GRANT SELECT ON TABLE inmo.v_rentabilidad TO app_inmobiliaria;
 
 
 --
--- TOC entry 5587 (class 0 OID 0)
+-- TOC entry 5589 (class 0 OID 0)
 -- Dependencies: 276
 -- Name: TABLE v_rentabilidad_porcentaje; Type: ACL; Schema: inmo; Owner: -
 --
@@ -3207,11 +3217,11 @@ GRANT SELECT ON TABLE inmo.v_rentabilidad TO app_inmobiliaria;
 GRANT SELECT ON TABLE inmo.v_rentabilidad_porcentaje TO app_inmobiliaria;
 
 
--- Completed on 2026-12-14 10:14:20
+-- Completed on 2026-12-14 10:22:28
 
 --
 -- PostgreSQL database dump complete
 --
 
-\unrestrict dRPyHFayqFdrQt8mmIIobTVJ8gUihaaeHbxbAz5Yq5MvrgAVcMIwIV8hEicBRZJ
+\unrestrict CYBebdUgTLKdJgxksr7FmCJSxZ3YNt6X5PE9tRfFo88n6KuorLb36MWXZfUEDdc
 

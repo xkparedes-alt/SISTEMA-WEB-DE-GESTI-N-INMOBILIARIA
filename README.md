@@ -4,8 +4,8 @@ Grupo 4 · Ingeniería en Software · ESPE · Modelos de Procesos de Desarrollo 
 ## Entregables vigentes
 | Actividad | Documento | Ubicación |
 |---|---|---|
-| Verificación (ISO/IEC/IEEE 12207:2026 §6.4.9) | Grupo4_RV.pdf v0.3 | `Grupo4_Documentación/docs/verificacion_validacion/` |
-| Validación (ISO/IEC/IEEE 12207:2026 §6.4.11) | Grupo4_RVAL.pdf v0.3 | `Grupo4_Documentación/docs/verificacion_validacion/` |
+| Verificación (ISO/IEC/IEEE 12207:2026 §6.4.9) | Grupo4_RV.pdf v0.4 | `Grupo4_Documentación/docs/verificacion_validacion/` |
+| Validación (ISO/IEC/IEEE 12207:2026 §6.4.11) | Grupo4_RVAL.pdf v0.4 | `Grupo4_Documentación/docs/verificacion_validacion/` |
 | Análisis | Grupo4_DAS.pdf | `Grupo4_Documentación/docs/analisis/` |
 | Arquitectura y diseño | Grupo4_DADS.pdf | `Grupo4_Documentación/docs/diseno/` |
 | Cambios aprobados por la cliente | CR-03 (14/12/2026) | `Grupo4_Documentación/docs/requisitos/` |

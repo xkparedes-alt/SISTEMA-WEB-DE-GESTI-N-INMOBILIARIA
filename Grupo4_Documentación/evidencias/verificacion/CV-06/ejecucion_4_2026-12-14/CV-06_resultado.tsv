@@ -1,0 +1,20 @@
+caso	prueba	requisito	esperado	obtenido	veredicto	ejecutado
+CV-06	T00	Preparación	3 inserciones OK	OK filas=3 | OK filas=2 | OK filas=1	CONFORME	2026-12-14 10:21:51-05
+CV-06	T01	Precondición	Existe el rol de aplicación app_inmobiliaria (1)	1	CONFORME	2026-12-14 10:21:51-05
+CV-06	T02	RF-34	Cierre registrado (OK filas=1)	OK filas=1	CONFORME	2026-12-14 10:21:51-05
+CV-06	T03	RN-17	cerrado_por=990002 fecha_hora_registrada=true	cerrado_por=990002 fecha_hora_registrada=true	CONFORME	2026-12-14 10:21:51-05
+CV-06	T04	RF-35	Rechazado: el mes está cerrado	ERROR P0001: El mes 03/2031 está cerrado: no se pueden registrar, modificar ni anular sus movimientos (RF-35)	CONFORME	2026-12-14 10:21:51-05
+CV-06	T05	RF-35	Rechazado: el mes está cerrado	ERROR P0001: El mes 03/2031 está cerrado: no se pueden registrar, modificar ni anular sus movimientos (RF-35)	CONFORME	2026-12-14 10:21:51-05
+CV-06	T06	RF-35	Rechazado: el mes está cerrado	ERROR P0001: El mes 03/2031 está cerrado: no se pueden registrar, modificar ni anular sus movimientos (RF-35)	CONFORME	2026-12-14 10:21:51-05
+CV-06	T07	RF-35	Rechazado: el mes 03/2031 está cerrado	ERROR P0001: El mes 03/2031 está cerrado: no se pueden registrar, modificar ni anular sus movimientos (RF-35)	CONFORME	2026-12-14 10:21:51-05
+CV-06	T08	RF-22	Aceptado en mes abierto (OK filas=1)	OK filas=1	CONFORME	2026-12-14 10:21:51-05
+CV-06	T09	RF-34	Aceptado: HU-15 permite al propietario cerrar el mes	OK filas=1	CONFORME	2026-12-14 10:21:51-05
+CV-06	T10	RF-34	1 o más columnas que identifiquen al propietario	1 columna(s) de propietario en cierres_mes	CONFORME	2026-12-14 10:21:51-05
+CV-06	T11	RF-35	Aceptado: el cierre es por propietario y B no cerró marzo	OK filas=1	CONFORME	2026-12-14 10:21:51-05
+CV-06	T12	RNF-04	2 de 2 tablas	2 de 2 tablas (bitacora_auditoria, historial_cierre_periodo)	CONFORME	2026-12-14 10:21:51-05
+CV-06	T13	RN-17	CIERRE propietario=990001 usuario=990002	CIERRE propietario=990001 usuario=990002	CONFORME	2026-12-14 10:21:51-05
+CV-06	T14	RNF-04	CERRAR_MES y CREAR movimientos registrados	CERRAR_MES:cierres_mes:990001, CERRAR_MES:cierres_mes:990002, CREAR:movimientos:990002	CONFORME	2026-12-14 10:21:51-05
+CV-06	T15	RNF-04	Ambas operaciones rechazadas	ERROR P0001: La tabla bitacora_auditoria es de solo inserción: no se permite UPDATE (RNF-04) | ERROR P0001: La tabla historial_cierre_periodo es de solo inserción: no se permite DELETE (RNF-04)	CONFORME	2026-12-14 10:21:51-05
+CV-06	T16	RF-39	admin=true propietario=0	admin=true propietario=0	CONFORME	2026-12-14 10:21:51-05
+CV-06	T17	RN-11	Reabierto | OK filas=1 | REAPERTURA con motivo	 | OK filas=1 | REAPERTURA: Corrección de un egreso mal registrado	CONFORME	2026-12-14 10:21:51-05
+CV-06	T18	RN-11	Rechazado (solo el administrador del sistema)	ERROR P0001: Solo el administrador del sistema autoriza la reapertura de un mes (PD-05)	CONFORME	2026-12-14 10:21:51-05
