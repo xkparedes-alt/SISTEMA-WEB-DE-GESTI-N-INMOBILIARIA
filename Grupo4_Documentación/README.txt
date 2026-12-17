@@ -16,7 +16,7 @@ ARCHIVOS PARA EL REPOSITORIO GITHUB
 - modelos/casos_uso/UC-00_Casos_Uso_Global.drawio
 - modelos/dominio/DAS-02_Modelo_Conceptual.drawio
 - docs/diseno/diagramas/DCOMP-01_Componentes.drawio
-- docs/diseno/diagramas/DD-01_Despliegue.drawio
+- docs/diseno/diagramas/DD-01_Despliegue.pdf
 - docs/diseno/diagramas/DS-01_Liquidacion_Secuencia.drawio
 - docs/diseno/diagramas/MER-01_Modelo_Datos.drawio
 - docs/diseno/diagramas/MER-01_Finanzas_Auditoria.drawio
@@ -24,7 +24,7 @@ ARCHIVOS PARA EL REPOSITORIO GITHUB
 - db/inmo_esquema.sql: esquema vigente y probado (14/12/2026); db/migraciones/: cambios aplicados.
 - db/schema.sql: DDL inicial propuesto (02/12/2026), reemplazado por inmo_esquema.sql.
 - docs/diseno/diagramas/MER-01_v2_esquema_inmo.drawio: modelo físico generado desde el esquema vigente.
-- evidencia/MER_Manuscrito_Grupo4.webp: fotografía original del boceto.
+- evidencias/diseno/MER_Manuscrito_Grupo4.webp: fotografía original del boceto.
 
 REVISIÓN / PENDIENTES QUE NO DEBEN DECLARARSE COMO APROBADOS
 1. SRS v1.1 y Acta v1.1 aún constan pendientes de revisión/firma.

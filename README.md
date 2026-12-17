@@ -1,55 +1,71 @@
-# SISTEMA-WEB-DE-GESTION-INMOBILIARIA
-Grupo 4 · Ingeniería en Software · ESPE · Modelos de Procesos de Desarrollo de Software
+# Sistema Web de Gestión Inmobiliaria
+
+**Grupo 4** · Ingeniería en Software · ESPE · Modelos de Procesos de Desarrollo de Software
+
+Aplicación web para que uno o varios propietarios controlen sus inmuebles en renta tradicional y temporal: portafolio, contratos en PDF, comisiones de administradores externos, inventario, ingresos y egresos, y reportes de utilidad neta.
+
+Toda la documentación está en la carpeta [`Grupo4_Documentación/`](Grupo4_Documentación/). Los documentos entregados citan sus rutas, por lo que esa carpeta y sus subcarpetas conservan su nombre.
 
 ## Entregables vigentes
+
 | Actividad | Documento | Ubicación |
 |---|---|---|
-| Verificación (ISO/IEC/IEEE 12207:2026 §6.4.9) | Grupo4_RV.pdf v0.4 | `Grupo4_Documentación/docs/verificacion_validacion/` |
-| Validación (ISO/IEC/IEEE 12207:2026 §6.4.11) | Grupo4_RVAL.pdf v0.4 | `Grupo4_Documentación/docs/verificacion_validacion/` |
-| Análisis | Grupo4_DAS.pdf | `Grupo4_Documentación/docs/analisis/` |
-| Arquitectura y diseño | Grupo4_DADS.pdf | `Grupo4_Documentación/docs/diseno/` |
-| Cambios aprobados por la cliente | CR-03 (14/12/2026) | `Grupo4_Documentación/docs/requisitos/` |
-| Base de datos | inmo_esquema.sql y migraciones | `Grupo4_Documentación/db/` |
-| Evidencias | Scripts, resultados y capturas | `Grupo4_Documentación/evidencias/` |
+| Análisis | `Grupo4_DAS.pdf` (Documento de Análisis del Sistema) | `Grupo4_Documentación/docs/analisis/` |
+| Arquitectura y diseño | `Grupo4_DADS.pdf` (Documento de Arquitectura y Diseño) | `Grupo4_Documentación/docs/diseno/` |
+| Cambios aprobados por la cliente | `CR-03` (14/12/2026) | `Grupo4_Documentación/docs/requisitos/` |
+| Verificación (ISO/IEC/IEEE 12207:2026 §6.4.9) | `Grupo4_RV.pdf` v0.4 | `Grupo4_Documentación/docs/verificacion_validacion/` |
+| Validación (ISO/IEC/IEEE 12207:2026 §6.4.11) | `Grupo4_RVAL.pdf` v0.4 | `Grupo4_Documentación/docs/verificacion_validacion/` |
 
----
-ACTIVIDAD 2 · SISTEMA WEB DE GESTIÓN INMOBILIARIA · GRUPO 4
-Fecha del borrador: 02/12/2026
+## Estructura del repositorio
 
-ARCHIVOS PDF QUE EXIGE LA DOCENTE
-- Grupo4_DAS.pdf  | Documento de Análisis del Sistema (DAS)
-- Grupo4_DADS.pdf | Documento de Arquitectura y Diseño (DADS)
+```
+Grupo4_Documentación/
+├── README.txt                 Notas de la Actividad 2 y pendientes por confirmar
+├── docs/
+│   ├── analisis/              DAS (.docx y .pdf)
+│   ├── diseno/                DADS (.docx y .pdf)
+│   │   ├── diagramas/         Componentes, despliegue, secuencia y modelo de datos
+│   │   └── ui/                Wireframes PANT-01 a PANT-07
+│   ├── requisitos/            Decisiones de la cliente (CR-03)
+│   └── verificacion_validacion/   RV y RVAL
+├── modelos/                   Diagramas de análisis
+│   ├── contexto/              Contexto del sistema
+│   ├── casos_uso/             Casos de uso global
+│   ├── actividades/           Diagramas de actividades
+│   └── dominio/               Modelo conceptual
+├── db/                        Esquema PostgreSQL y migraciones
+└── evidencias/
+    ├── diseno/                Boceto manuscrito del MER
+    ├── verificacion/          Listas de inspección, scripts y resultados (CV-01 a CV-09)
+    └── validacion/            Escenarios de validación con la cliente (EV-01 a EV-03)
+```
 
-LOS DOCUMENTOS CONSERVAN EL FORMATO DE LAS PLANTILLAS DE LA DOCENTE.
-Editables: docs/analisis/Grupo4_DAS.docx y docs/diseno/Grupo4_DADS.docx.
+## Catálogo de diagramas
 
-ARCHIVOS PARA EL REPOSITORIO GITHUB
-- modelos/contexto/DAS-01_Contexto.drawio
-- modelos/actividades/DA-01_Contratos.drawio
-- modelos/actividades/DA-02_Liquidaciones_Comisiones.drawio
-- modelos/actividades/DA-03_Ingresos_Egresos.drawio
-- modelos/casos_uso/UC-00_Casos_Uso_Global.drawio
-- modelos/dominio/DAS-02_Modelo_Conceptual.drawio
-- docs/diseno/diagramas/DCOMP-01_Componentes.drawio
-- docs/diseno/diagramas/DD-01_Despliegue.drawio
-- docs/diseno/diagramas/DS-01_Liquidacion_Secuencia.drawio
-- docs/diseno/diagramas/MER-01_Modelo_Datos.drawio
-- docs/diseno/diagramas/MER-01_Finanzas_Auditoria.drawio
-- docs/diseno/ui/PANT-01 a PANT-07 (*.drawio)
-- db/schema.sql: DDL inicial propuesto, sin ejecución verificada.
-- evidencia/MER_Manuscrito_Grupo4.webp: fotografía original del boceto.
+Todos los `.drawio` se abren y editan en [diagrams.net](https://app.diagrams.net).
 
-REVISIÓN / PENDIENTES QUE NO DEBEN DECLARARSE COMO APROBADOS
-1. SRS v1.1 y Acta v1.1 aún constan pendientes de revisión/firma.
-2. No se han verificado los commits SHA reales, ramas, PR o enlaces permanentes.
-3. No se han ejecutado pruebas de memoria 1GB, tiempos, concurrencia o respaldos.
-4. Nginx / Vue / Node.js son alternativas propuestas, no tecnologías aprobadas.
-5. El boceto MER incluye «Contador» y «Factura Arriendos»: no añadirlos como rol o
-   función confirmada sin aprobación y modificación formal del SRS.
-6. PD-01, PD-02, PD-03, PD-04, PD-05, PD-07, PD-08, PD-09, PD-10, PD-11,
-   PD-12 y PD-13 deben cotejarse con nuevas respuestas de la docente.
-7. El cliente debe validar y aprobar cada maqueta antes de implementarla.
-8. Los diagramas y modelos son borradores académicos, con notación editable
-   para ajustar en diagrams.net después de la revisión.
+| Código | Diagrama | Archivo |
+|---|---|---|
+| DAS-01 | Contexto operativo del sistema | `modelos/contexto/DAS-01_Contexto.drawio` |
+| UC-00 | Casos de uso y actores | `modelos/casos_uso/UC-00_Casos_Uso_Global.drawio` |
+| DA-01 | Registrar contrato y documento PDF | `modelos/actividades/DA-01_Contratos.drawio` |
+| DA-02 | Registrar informe mensual y liquidar comisión | `modelos/actividades/DA-02_Liquidaciones_Comisiones.drawio` |
+| DA-03 | Registrar movimientos y respetar el cierre de período | `modelos/actividades/DA-03_Ingresos_Egresos.drawio` |
+| DAS-02 | Modelo conceptual del dominio | `modelos/dominio/DAS-02_Modelo_Conceptual.drawio` |
+| DCOMP-01 | Arquitectura lógica por capas y componentes | `docs/diseno/diagramas/DCOMP-01_Componentes.drawio` |
+| DD-01 | Despliegue (un servidor, servicios Docker) | `docs/diseno/diagramas/DD-01_Despliegue.pdf` |
+| DS-01 | Secuencia de la liquidación mensual | `docs/diseno/diagramas/DS-01_Liquidacion_Secuencia.drawio` |
+| MER-01 | Modelo entidad-relación (lógico y físico) | `docs/diseno/diagramas/MER-01_*.drawio`, `G4_entidad-relacion*.drawio` |
+| PANT-01 a 07 | Wireframes: portafolio, contratos, inventario, movimientos, comisiones, reportes y rentabilidad | `docs/diseno/ui/` |
 
+## Base de datos
 
+El esquema vigente y probado es `db/inmo_esquema.sql` (versión 05, 14/12/2026). Los cambios aplicados están en `db/migraciones/`. Detalle en [`Grupo4_Documentación/db/README.md`](Grupo4_Documentación/db/README.md).
+
+## Evidencias
+
+Cómo reproducir las pruebas de verificación y qué contiene cada carpeta: [`Grupo4_Documentación/evidencias/README.md`](Grupo4_Documentación/evidencias/README.md).
+
+## Estado
+
+Los asuntos pendientes de confirmar con la docente y lo que no debe declararse como aprobado están en [`Grupo4_Documentación/README.txt`](Grupo4_Documentación/README.txt).
